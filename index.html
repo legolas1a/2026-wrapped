@@ -911,7 +911,81 @@ body{background-color:#38251c}
  #mix #records button{gap:3px 6px}
  #mix #records button .lp{width:36px}
 }
-</style></head><body><template id="fontLicenses">Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+</style><style>
+/* ---- v2 ---- */
+#pixels{display:none!important}
+#app #post #card{width:min(100%,calc((100dvh - 415px)*1080/1360))!important;height:auto!important;aspect-ratio:1080/1360;margin-inline:auto}
+#app #post #saveCard{position:sticky;bottom:8px;z-index:6;width:100%;min-height:52px;font-size:16px;box-shadow:0 8px 18px #2b150a66}
+#exporter img{max-width:100%;max-height:52dvh;object-fit:contain;-webkit-touch-callout:default;user-select:auto}
+#future .swipeHint{text-align:center;opacity:.8;font-size:15px}
+/* máy ảnh lấy ngay */
+#booth .playbox{display:flex;flex-direction:column;align-items:center;text-align:center}
+#cam{position:relative;z-index:3;width:min(86%,320px)}
+#cam .cbody{position:relative;height:88px;border-radius:24px 24px 12px 12px;background:linear-gradient(#fbf0da,#e6cfa4);border:3px solid #54351f;box-shadow:0 6px 0 #9c744a,0 14px 20px #3e220f44}
+#cam .stripe{position:absolute;left:0;right:0;top:0;height:14px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#e8473b 0 25%,#f5a623 25% 50%,#4caf50 50% 75%,#3b82f6 75%)}
+#cam .lens{position:absolute;left:20px;top:27px;width:50px;height:50px;border-radius:50%;border:5px solid #3b2a1d;background:radial-gradient(circle at 35% 30%,#9fc3ff 0 7%,#1d2d5c 8% 40%,#080b18 41%);box-shadow:0 0 0 3px #d9cdb4}
+#cam .flash{position:absolute;right:20px;top:27px;width:62px;height:26px;border-radius:4px;border:3px solid #3b2a1d;background:repeating-linear-gradient(90deg,#fff8dc 0 6px,#e5cd86 6px 8px)}
+#cam .flash.pop{animation:fpop .8s}
+@keyframes fpop{15%{filter:brightness(3);box-shadow:0 0 60px 34px #fffbe0}}
+#cam b{position:absolute;right:20px;bottom:9px;font:italic 700 13px var(--disp);color:#7a3a22}
+#cam .slot{height:12px;margin:-2px 16px 0;border-radius:0 0 8px 8px;background:#150e09}
+#printOut{position:relative;z-index:2;overflow:hidden;width:100%;margin-top:-4px;height:clamp(290px,calc(100dvh - 520px),430px)}
+#filmStrip{height:100%;aspect-ratio:.4;margin:0 auto;display:grid;grid-template-rows:repeat(3,minmax(0,1fr)) 20px;gap:6px;padding:10px 9px 0;background:linear-gradient(100deg,#f7ecd2,#fffaf0 40%,#fbf0d8);box-shadow:0 6px 12px #3e220f4d;transform:translateY(-104%) rotate(-1.2deg)}
+#filmStrip:after{content:'Đoan & Tô · 2026';align-self:center;font:italic 700 12px var(--disp);color:#853b2b}
+#filmStrip.eject{animation:eject 5.8s steps(40,end) forwards}
+@keyframes eject{to{transform:translateY(0) rotate(-1.2deg)}}
+#filmStrip .fr{display:flex;flex-direction:column;gap:3px;min-height:0;padding:0;border:0;background:none;color:#6b3a26;font:700 9px var(--sans);letter-spacing:.6px}
+#filmStrip .im{flex:1;min-height:0;background:#2a211b center/cover no-repeat;position:relative;animation:dev 6.5s 1.1s cubic-bezier(.3,.1,.3,1) both}
+#filmStrip .fr:nth-child(2) .im{animation-delay:2.5s}#filmStrip .fr:nth-child(3) .im{animation-delay:3.9s}
+#filmStrip .im.fb{background-image:var(--artwork);background-size:300% auto;background-position:var(--ax) center}
+#filmStrip .im:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 18px #000a;background:linear-gradient(135deg,#ffb34744,transparent 40%)}
+@keyframes dev{from{filter:brightness(2.6) contrast(.3) saturate(0) blur(5px);opacity:.3}55%{filter:brightness(1.35) contrast(.8) sepia(.85) saturate(.6) blur(1.5px);opacity:.8}to{filter:sepia(.22) saturate(1.1) contrast(1.05);opacity:1}}
+#booth .filmtools{margin-top:10px}
+#booth #printAgain,#booth #saveStrip{min-height:46px;border-radius:24px;border:0;font:700 14px var(--sans);padding:8px 18px;background:#fff1d3;color:#602919;box-shadow:inset 0 0 0 1px #ae77434d}
+#booth #saveStrip{background:#205046;color:#fff5d3}
+/* đoán số */
+#gdeck{position:relative;height:clamp(250px,40dvh,330px);margin:4px auto 10px;width:min(100%,330px)}
+.gcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;background:#fff6e0;border:5px double var(--c,#b4442d);border-radius:22px;box-shadow:0 10px 22px #4a22104d;color:#4a2a1c;user-select:none;touch-action:none;transform:scale(.94) translateY(12px)}
+.gcard.top{transform:none;cursor:grab}
+.gcard small{font:700 11px var(--sans);letter-spacing:2px;color:var(--c)}
+.gcard p{font:italic 700 clamp(19px,5.4vw,24px)/1.3 var(--disp);margin:0}
+.gcard b{font:900 clamp(46px,14vw,64px)/1 var(--disp);color:var(--c)}
+.gcard em{font:13px var(--sans)}
+.gcard .sw{position:absolute;top:16px;padding:4px 10px;border:3px solid;border-radius:8px;font:800 14px var(--sans);opacity:0;font-style:normal;transition:opacity .15s}
+.gcard .sw.l{left:12px;color:#a33;transform:rotate(-12deg)}.gcard .sw.r{right:12px;color:#237a52;transform:rotate(12deg)}
+.gcard[data-dir=l] .sw.l,.gcard[data-dir=r] .sw.r{opacity:1}
+.gcard.done b{font-size:72px}
+#gbtns{display:flex;gap:10px;justify-content:center}#gbtns button{min-height:44px;border-radius:24px;border:0;padding:8px 18px;font:700 14px var(--sans);background:#fff1d3;color:#602919;box-shadow:inset 0 0 0 1px #ae77434d}
+#guess #gresult{text-align:center;min-height:44px}
+/* hẹn ở Hà Nội */
+#app #calendar .winter{height:clamp(300px,46dvh,430px);background:linear-gradient(#2a1a2a55,transparent 45%,#1a1830cc),var(--artwork) 50% center/300% auto no-repeat,#5a2f45;border:8px solid #fff8e5;justify-content:space-between;--rt:rotate(-1deg)}
+.winter u{position:absolute;top:-20px;width:11px;height:14px;border-radius:70% 0 70% 0;background:radial-gradient(#ffd6e0,#ff7aa2);animation:petal linear infinite;z-index:1;pointer-events:none}
+@keyframes petal{to{transform:translate(var(--d),460px) rotate(540deg)}}
+#calendar .bpass{width:94%;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:8px 12px;background:#fff6e0;color:#5b2a1c;border-radius:6px;text-shadow:none;border-left:10px dashed #c8553d;font:700 14px var(--sans);transform:rotate(-1.5deg);box-shadow:0 5px 10px #0005;z-index:2}
+#calendar .bpass strong{font:900 20px var(--disp)}#calendar .bpass small{flex-basis:100%;font:700 10px var(--sans);letter-spacing:1.5px;opacity:.7;text-align:left}
+#calendar .cdwrap{display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2}
+#calendar .cdwrap>div:first-child b{font:900 clamp(48px,17vw,76px)/1 var(--disp)}
+#calendar .hms{flex-direction:row;gap:8px;font:700 11px var(--sans)}
+#calendar .hms i{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:6px 8px;background:#fff6e0e6;color:#5b2a1c;border-radius:8px;text-shadow:none;font-style:normal}
+#calendar .hms em{font:900 26px var(--disp);font-style:normal;font-variant-numeric:tabular-nums}
+#calendar .mini{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:min(100%,340px);margin:2px auto;padding:10px;background:#fff6e0;border-radius:10px;box-shadow:0 4px 10px #4a221033;text-align:center;font:600 12px var(--sans);color:#5b2a1c}
+#calendar .mini b{grid-column:1/-1;font:800 12px var(--sans);letter-spacing:2px;color:#b4442d;text-align:left}
+#calendar .mini span{font-size:10px;opacity:.6}#calendar .mini i{font-style:normal;padding:4px 0;border-radius:6px}
+#calendar .mini i.in{background:#ffd6c2}#calendar .mini i.d7{background:#c8553d;color:#fff;font-weight:800;box-shadow:0 0 0 3px #ffd6c2}
+/* đĩa than */
+#disc{position:relative;width:min(78vw,min(42dvh,340px));aspect-ratio:1;margin:8px auto}
+#disc .plate{position:absolute;inset:0;border-radius:50%;background:#15110f;box-shadow:0 14px 26px #3a1d0f66,0 0 0 4px #2b221c;overflow:hidden;animation:discspin 16s linear infinite}
+#disc .pic{position:absolute;inset:6%;border-radius:50%;background:#6b3a26 center/cover no-repeat}
+#disc .pic.fb{background-image:var(--artwork);background-size:300% auto;background-position:50% center}
+#disc .gv{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,#0000003d 3px 4px)}
+#disc .lbl{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(#15110f 0 6%,#ae412b 7%);box-shadow:inset 0 0 0 3px #f7d591;color:#ffebc9;font:700 8px var(--sans);letter-spacing:1px}
+#disc .lbl em{font:normal 20px Georgia}
+#disc .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 25deg,#fff0 0 9%,#ffffff55 13%,#fff0 19% 58%,#ffffff40 63%,#fff0 69%)}
+#disc .arm{position:absolute;right:-4%;top:-6%;width:9px;height:62%;border-radius:5px;background:linear-gradient(90deg,#e8e1d3,#8a8272);transform-origin:50% 0;transform:rotate(-26deg);box-shadow:3px 4px 8px #0006}
+#disc .arm:after{content:'';position:absolute;bottom:-8px;left:-5px;width:19px;height:16px;border-radius:3px;background:#2a2220}
+@keyframes discspin{to{transform:rotate(360deg)}}
+</style>
+</head><body><template id="fontLicenses">Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -1193,8 +1267,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button id="saveMix" disabled>Tải Wrapped kèm nhạc</button>
 </div>
 <button id="addPics">Thêm ảnh từ máy</button><input type="file" id="picFiles" accept="image/*" multiple hidden><small id="picStatus"></small>
-<p>Thay riêng ảnh trong dải phim</p>
-<div id="swapPhotos"><button>Tháng 9</button><button>Tháng 10</button><button>Tháng 11</button></div>
+
 <button id="pack">Tải bản đã chỉnh</button></details></dialog>
 <dialog id="exporter"><h3 id="exportTitle"></h3><img id="exportImage" alt="Ảnh để lưu hoặc chia sẻ"><p id="outMsg"></p><div><a id="download">Tải PNG ↓</a><button id="send">Chia sẻ ↗</button><button id="outClose">Đóng</button></div></dialog>
 <script>// Chỉnh nội dung tại đây. Lưu UTF-8 và tải lại index.html.
@@ -1284,7 +1357,7 @@ const CONTENT = {
     ["I Feel It Coming","The Weeknd, Daft Punk","3dhjNA0jGA8vHBQ1VdD6vV","4:29"]
   ],
   // Số thứ tự từng vật kỷ niệm trên tờ minh họa, từ trái qua phải.
-  ART: [1,2,3,4,5,16,7,8,9,10,11,12,1,16,13,2,6,2,15,14,14,12],
+  ART: [1,2,3,4,5,16,7,8,6,9,10,11,12,1,16,13,2,6,2,15,14,14,12],
   "DURATION": 7500,
   "STAMPS": [
     "’26 11 20",
@@ -1393,6 +1466,17 @@ const CONTENT = {
     <div class="ph r" id="p3" data-cap="Chọn một kỷ niệm"></div>
     </section>`,
 
+    // 08b · guess
+    `<section class="s t2 souvenir" id="guess">
+    <span class="tag">Guess the numbers · 3 cards</span>
+    <h2>Đoán xem, <em>con số nào đúng?</em></h2>
+    <div class="playbox" data-tip="Vuốt trái / phải">
+      <div id="gdeck"></div>
+      <p id="gresult" class="hand" aria-live="polite">Vuốt phải nếu đáp án nhiều hơn, vuốt trái nếu ít hơn.</p>
+      <div id="gbtns"><button data-d="-1">‹ Ít hơn</button><button data-d="1">Nhiều hơn ›</button></div>
+    </div>
+    </section>`,
+
     // 09 · numbers
     `<section class="s t2 souvenir" id="numbers">
     <span class="tag">Liner notes · 2026</span>
@@ -1477,14 +1561,13 @@ const CONTENT = {
 
     // 18 · booth
     `<section class="s t2 souvenir" id="booth">
-    <span class="tag">Photo booth · 03 frames</span>
+    <span class="tag">Instant camera · 03 frames</span>
     <h2>Ba lần gặp, <em>một dải phim.</em></h2>
-    <div class="playbox" data-tip="Chạm để xem ảnh">
-      <div id="machine">Đ + T　 /　 PHOTO BOOTH<i></i></div>
-      <div id="chute"><div id="strip"></div></div>
-      <div class="filmtools"><button id="stripSave">Lưu dải 3 ảnh ↓</button></div>
-      <small id="printMsg">Chạm từng ảnh để xem lớn.</small>
-      <a id="sourceFile" target="_blank" rel="noopener" hidden>Tải ảnh gốc từ Drive ↗</a><input id="original" type="file" accept="image/*" hidden>
+    <div class="playbox" data-tip="Bấm In dải mới">
+      <div id="cam"><div class="cbody"><i class="stripe"></i><i class="lens"></i><i class="flash"></i><b>Đ + T · 600</b></div><div class="slot"></div></div>
+      <div id="printOut"><div id="filmStrip"></div></div>
+      <div class="filmtools"><button id="printAgain">↻ In dải mới</button><button id="saveStrip">Lưu dải này ↓</button></div>
+      <small id="printMsg">Máy đang khởi động…</small>
     </div>
     </section>`,
 
@@ -1493,7 +1576,7 @@ const CONTENT = {
     <span class="tag">Our plans · 2027</span>
     <h2>Things we're <em>building together</em></h2>
     <div class="playbox" data-tip="Vuốt để đổi tranh">
-      <div id="gl"></div><div id="artTools"><button id="prevGoal">←</button><button id="pinGoal">♡ Ghim lên bưu thiếp</button><button id="nextGoal">→</button></div>
+      <div id="gl"></div><p class="hand swipeHint">‹ vuốt để xem điều ước tiếp theo ›</p>
       <p class="hand" id="wish"></p>
     </div>
     </section>`,
@@ -1502,7 +1585,12 @@ const CONTENT = {
     `<section class="s t2 souvenir" id="calendar">
     <span class="tag">07 — 14 tháng 2 · 2027</span>
     <h2>Hẹn chị <em>ở Hà Nội.</em></h2>
-    <div class="winter"><i class="mist" aria-hidden="true"></i><div><span id="dateLead">Chỉ còn</span><b data-days="2027-02-07">0</b><small>ngày nữa</small></div><p>Hà Nội　·　Mộc Châu　·　Tà Xùa</p></div>
+    <div class="winter"><u style="left:32%;animation-delay:-5.3s;animation-duration:7.8s;--d:57px"></u><u style="left:79%;animation-delay:-4.3s;animation-duration:10.5s;--d:17px"></u><u style="left:3%;animation-delay:-8.2s;animation-duration:9.8s;--d:10px"></u><u style="left:31%;animation-delay:-1.7s;animation-duration:11.3s;--d:9px"></u><u style="left:72%;animation-delay:-4.3s;animation-duration:10.8s;--d:-41px"></u><u style="left:31%;animation-delay:-5.7s;animation-duration:12.2s;--d:6px"></u><u style="left:51%;animation-delay:-6.7s;animation-duration:11.0s;--d:-52px"></u><u style="left:22%;animation-delay:-6.8s;animation-duration:10.5s;--d:-22px"></u><u style="left:5%;animation-delay:-7.4s;animation-duration:8.6s;--d:16px"></u><u style="left:94%;animation-delay:-8.3s;animation-duration:9.3s;--d:40px"></u><u style="left:56%;animation-delay:-3.6s;animation-duration:11.8s;--d:-4px"></u><u style="left:19%;animation-delay:-7.9s;animation-duration:7.6s;--d:-43px"></u><u style="left:65%;animation-delay:-2.0s;animation-duration:12.8s;--d:-5px"></u><u style="left:82%;animation-delay:-7.7s;animation-duration:9.5s;--d:46px"></u><u style="left:51%;animation-delay:-5.2s;animation-duration:10.2s;--d:-8px"></u><u style="left:76%;animation-delay:-2.1s;animation-duration:9.0s;--d:57px"></u><i class="mist" aria-hidden="true"></i>
+      <div class="bpass"><span>SGN ✈ HAN</span><strong>07 FEB 2027</strong><small>BOARDING · SEAT 1A + 1B · GATE ♥</small></div>
+      <div class="cdwrap"><div><span id="dateLead">Chỉ còn</span><b data-days="2027-02-07">0</b><small>ngày nữa</small></div>
+      <div class="hms"><i><em id="cdH">00</em>giờ</i><i><em id="cdM">00</em>phút</i><i><em id="cdS">00</em>giây</i></div></div>
+      <p>Hà Nội　·　Mộc Châu　·　Tà Xùa</p></div>
+    <div class="mini" aria-label="Lịch tháng 2 năm 2027"><b>THÁNG 2 · 2027</b><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span><i class="">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="in d7">7</i><i class="in">8</i><i class="in">9</i><i class="in">10</i><i class="in">11</i><i class="in">12</i><i class="in">13</i><i class="in">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i></div>
     <p class="hand">Sáng ấy, em muốn được gọi chị dậy bằng một cái ôm.</p>
     </section>`,
 
@@ -1521,7 +1609,8 @@ const CONTENT = {
     // 22 · That's a wrap
     `<section class="s t1" id="fin"><span class="tag">That's a wrap</span>
     <h2>Thank you for being my <em>favourite place</em> in 2026.</h2>
-    <div class="ph" id="p4" data-cap="2026" data-date="’26 ♥">Photo: our best one</div>
+    <div class="ph" id="p4" hidden data-cap="2026" data-date="’26 ♥">Photo: our best one</div>
+    <div id="disc" role="img" aria-label="Ảnh của hai đứa in trên đĩa than"><div class="plate"><div class="pic"></div><i class="gv"></i><span class="lbl"><b>SIDE A</b><em>♥</em><small>45 RPM</small></span></div><i class="sheen"></i><i class="arm"></i></div>
     <p class="sm">With love,<br><b>bé bot của Đoan</b> → <b>Hộ kinh doanh Đoan</b></p>
     <div class="endButtons"><button class="btn" id="re">↺ Replay</button><button class="btn" id="story">Instagram Story ↗</button></div>
     </section>`,
@@ -1542,13 +1631,14 @@ const fix=u=>{if(!u)return'';const m=u.match(/drive\.google\.com\/file\/d\/([\w-
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const S=$$('.s'),bars=$('#bars'),app=$('#app');let cur=0,t0=0,paused=false,DUR=DURATION;
 // The paper edge, vignette and unique object on each page live outside the tap targets.
+const GI=SLIDES.findIndex(x=>x.includes('id="guess"'));
 S.forEach((s,k)=>{
  const art=CONTENT.ART[k]-1;
- s.dataset.page=String(k+1).padStart(2,'0');
+ s.dataset.page=k===GI?'90':String(k+1-(GI>=0&&k>GI?1:0)).padStart(2,'0');
  s.style.setProperty('--objectX',art%4*100/3+'%');
  s.style.setProperty('--objectY',Math.floor(art/4)*100/3+'%');
  s.style.setProperty('--tilt',[-8,5,-5,9][k%4]+'deg');
- const tag=s.querySelector('.tag');tag.dataset.no=s.dataset.page;
+ const tag=s.querySelector('.tag');tag.dataset.no=String(k+1).padStart(2,'0');
  const a=document.createElement('i');a.setAttribute('aria-hidden','true');a.className='keepsake';tag.append(a)
 });
 S.forEach(_=>bars.insertAdjacentHTML('beforeend','<i><b></b></i>'));const B=$$('#bars b');
@@ -2118,8 +2208,8 @@ function tripPage(i){
  function fly(now){
   if(id!==ride||!S[cur].contains(path))return;
   const m=quiet.matches?2400:Math.max(0,now-start);
-  const road=i===2&&m>=1360,route=road?hill:path,marker=road?car:jet;
-  const len=route.getTotalLength(),t=Math.min(1,road?(m-1360)/950:m/1360);
+  const road=i===2&&m>=1760,route=road?hill:path,marker=road?car:jet;
+  const len=route.getTotalLength(),t=Math.min(1,road?(m-1760)/1150:m/1760);
   const progress=(1-Math.cos(t*Math.PI))/2,at=(road?progress:from+(to-from)*progress)*len;
   const p=route.getPointAtLength(at),q=route.getPointAtLength(Math.max(0,at-1)),r=route.getPointAtLength(Math.min(len,at+1));
   const angle=road?-6:Math.atan2(r.y-q.y,r.x-q.x)*180/Math.PI+(from>to?180:0);
@@ -2154,15 +2244,21 @@ function fileURL(file){
   const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)
  })
 }
+let dlCap=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{dlCap=d}).catch(()=>{})}catch(e){}
+async function saveOut(e){
+ if(!dlCap||!outFile)return;e.preventDefault();
+ try{await dlCap.save({filename:outFile.name,data:outFile});$('#outMsg').textContent='Đã gửi lệnh lưu ảnh.'}
+ catch(err){if(err&&err.code==='declined')return;$('#outMsg').textContent='Chưa tải trực tiếp được. Hãy nhấn giữ (hoặc chuột phải) vào ảnh ở trên rồi chọn Lưu ảnh.'}
+}
 function present(c,name,title,auto=false){
  const url=c.toDataURL('image/png');
  $('#exportImage').src=url;$('#exportTitle').textContent=title;download.download=name;download.href=url;
  const data=atob(url.split(',')[1]),bytes=new Uint8Array(data.length);
  for(let i=0;i<data.length;i++)bytes[i]=data.charCodeAt(i);
- outFile=new File([bytes],name,{type:'image/png'});
+ outFile=new File([bytes],name,{type:'image/png'});download.onclick=saveOut;
  const can=!!navigator.canShare?.({files:[outFile]});
  send.hidden=!can;
- $('#outMsg').textContent=(name.includes('Story')?'Chọn Instagram trong phần chia sẻ nếu có, hoặc đăng ảnh đã lưu lên Tin. ':'')+'Nếu máy không tải ảnh, nhấn giữ hình để lưu.';
+ $('#outMsg').textContent='Cách chắc chắn nhất: nhấn giữ vào ảnh (máy tính: chuột phải) rồi chọn Lưu ảnh. '+(name.includes('Story')?'Sau đó đăng lên Tin Instagram.':'');
  if(!exporter.open)exporter.showModal();
  if(auto)download.click()
 }
@@ -2279,92 +2375,51 @@ $('#picFiles').onchange=async e=>{
  $('#pack').disabled=false;$('#picStatus').textContent=CL.length+' ảnh · Nhấn “Tải bản đã chỉnh” để giữ ảnh mới.'+(failed?' Không đọc được '+failed+' ảnh.':'')
 };
 // Dải phim nguyên khung
-const film=$('#strip'),order=[1,2,0],captions=['10 SEP   ·   HÀ NỘI','23 OCT   ·   HÀ NỘI','20 NOV   ·   ĐÀ LẠT'];
-let missing=-1,job=0,pending=[0,1,2],swapping=false;
-const filmSrc=i=>CONTENT.PRINTS[i]||fix(PHOTOS.p3[order[i]]).replace('sz=w900','sz=w1600');
-function chooseFrame(i){
- missing=i;swapping=true;$('#original').click()
+
+// ===== Máy ảnh lấy ngay =====
+const idOf=u=>(u||'').match(/file\/d\/([\w-]+)/)?.[1];
+const artUrl=(getComputedStyle(document.documentElement).getPropertyValue('--artwork').match(/url\(["']?([^"')]+)/)||[])[1];
+let artP=null;const getArt=()=>artP||(artP=artUrl?loadPicture(artUrl).catch(()=>null):Promise.resolve(null));
+const loadPhoto=(id,w=900)=>id?loadPicture('https://lh3.googleusercontent.com/d/'+id+'=w'+w,true).catch(()=>null):Promise.resolve(null);
+const POOL=[[PHOTOS.p3[1],'10 SEP · HÀ NỘI'],[PHOTOS.p3[2],'23 OCT · HÀ NỘI'],[PHOTOS.p3[0],'20 NOV · ĐÀ LẠT'],
+ [PHOTOS.p2,'10 SEP · NGÀY YÊU'],[PHOTOS.p1,'17 JUL · NGÀY ĐẦU'],[PHOTOS.p4,'2026 ♥'],
+ [PHOTOS.p5,'BÉ BOT CỦA ĐOAN'],[PHOTOS.p6,'HỘ KINH DOANH ĐOAN'],[CONTENT.GROUP?'https://drive.google.com/file/d/'+CONTENT.GROUP+'/view':'','ẢNH NHÓM']].map(([u,cap])=>({id:idOf(u),cap}));
+let printN=0,printing=false,curSet=[];
+const strip=$('#filmStrip'),pmsg=$('#printMsg');
+function printStrip(){
+ const set=[0,1,2].map(k=>POOL[(printN*3+k)%POOL.length]);curSet=[];
+ strip.className='';strip.replaceChildren();
+ set.forEach((it,k)=>{
+  const f=document.createElement('button'),im=document.createElement('div'),cap=document.createElement('span'),rec={it,img:null,art:k%3,artImg:null};
+  f.className='fr';im.className='im';cap.textContent=it.cap;f.append(im,cap);strip.append(f);curSet.push(rec);
+  loadPhoto(it.id).then(async img=>{
+   if(img){rec.img=img;im.style.backgroundImage='url("'+img.src+'")'}
+   else{rec.artImg=await getArt();if(rec.artImg){im.classList.add('fb');im.style.setProperty('--ax',rec.art*50+'%')}}
+  });
+  f.onclick=()=>{if(rec.img&&!printing){zoom.querySelector('img').src=rec.img.src;zoom.querySelector('p').textContent=it.cap;zoom.showModal()}}
+ });
+ void strip.offsetWidth;strip.classList.add('eject');printing=true;
+ const fl=$('#cam .flash');fl.classList.remove('pop');void fl.offsetWidth;fl.classList.add('pop');
+ pmsg.textContent='Đang in… ảnh sẽ hiện dần, đợi một chút nhé.';
+ setTimeout(()=>{printing=false;pmsg.textContent='Dải '+(printN%3+1)+'/3 · bấm “In dải mới” để in ảnh khác.'},7000)
 }
-$$('#swapPhotos button').forEach((b,i)=>b.onclick=()=>chooseFrame(i));
-function showFrame(b,img,i){
- const src=filmSrc(i);
- b.classList.remove('missing');
- img.onerror=()=>{
-  const id=PHOTOS.p3[order[i]].match(/file\/d\/([\w-]+)/)?.[1];
-  if(id&&!CONTENT.PRINTS[i]&&!img.src.includes('lh3.googleusercontent.com')){
-    img.src='https://lh3.googleusercontent.com/d/'+id+'=w1200';return
-  }
-  b.classList.add('missing');b.setAttribute('aria-label','Chọn ảnh '+captions[i])
- };
- img.onload=()=>{
-   b.setAttribute('aria-label','Xem ảnh '+captions[i]);
-   b.style.setProperty('--photo','url("'+img.src+'")')
- };
- img.src=src
-}
-order.forEach((n,i)=>{
- const b=document.createElement('button'),img=new Image();
- b.className='frame';img.alt=MEET[n];showFrame(b,img,i);
- b.append(img,document.createTextNode(captions[i]));film.append(b);
- b.onclick=()=>{
-   if(b.classList.contains('missing')){chooseFrame(i);return}
-   zoom.querySelector('img').src=img.src;zoom.querySelector('p').textContent=captions[i];zoom.showModal()
- }
-});
-$('#stripSave').onclick=()=>{swapping=false;exportFilm([0,1,2])};
-async function exportFilm(ids){
- const token=++job;$('#sourceFile').hidden=true;$('#original').hidden=true;
- const c=canvasOf(1080,1190*ids.length+160),p=c.getContext('2d');
- p.fillStyle='#fff7e5';p.fillRect(0,0,c.width,c.height);
- $('#printMsg').textContent='Đang chuẩn bị ảnh…';
- for(const [j,i] of ids.entries()){
-   try{
-    let img;
-    try{img=await loadPicture(filmSrc(i),true)}
-    catch(error){
-      const driveId=PHOTOS.p3[order[i]].match(/file\/d\/([\w-]+)/)?.[1];
-      if(!driveId)throw error;
-      img=await loadPicture('https://lh3.googleusercontent.com/d/'+driveId+'=w1600',true)
-    }
-    if(token!==job)return;
-    p.fillStyle='#24201d';p.fillRect(40,1190*j+40,1000,1080);
-    p.save();
-    p.beginPath();p.rect(40,1190*j+40,1000,1080);p.clip();
-    const scale=Math.max(1150/img.naturalWidth,1220/img.naturalHeight);
-    const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
-    if('filter' in p){
-      p.filter='blur(26px)';p.globalAlpha=.58;
-      p.drawImage(img,(1080-w)/2,j*1190+580-h/2,w,h)
-    }
-    p.restore();
-    fitPhoto(p,img,40,1190*j+40,1000,1080);
-    p.font='bold 36px Inter, sans-serif';p.textAlign='center';p.fillStyle='#724032';p.fillText(captions[i],540,j*1190+1173)
-   }catch{
-    if(token!==job)return;
-    missing=i;pending=ids;swapping=false;
-    const fileId=PHOTOS.p3[order[i]].match(/file\/d\/([\w-]+)/)?.[1];
-    if(fileId){$('#sourceFile').href='https://drive.google.com/uc?export=download&id='+fileId;$('#sourceFile').hidden=false}
-    $('#printMsg').textContent='Chưa xuất được ảnh '+(i+1)+'. Tải ảnh gốc hoặc chọn tệp trên máy để in.';
-    $('#original').hidden=false;return
-   }
- }
- p.fillStyle='#683321';p.font='italic bold 62px Lora, Georgia, serif';p.fillText('Đoan & Tô   ·   2026',540,c.height-47);
- $('#printMsg').textContent='Chạm từng ảnh để xem lớn.';
- present(c,ids.length===1?'Instax-'+(ids[0]+1)+'.png':'Photo-Booth.png','Đoan & Tô · 2026',true)
-}
-$('#original').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- try{
- const idx=missing,newPhoto=await smallFile(f);if(idx!==missing)return;CONTENT.PRINTS[idx]=newPhoto;
- const frame=film.children[idx];showFrame(frame,frame.querySelector('img'),idx);
- e.target.value='';e.target.hidden=true;$('#sourceFile').hidden=true;
- if(swapping){
-  $('#printMsg').textContent='Đã thay ảnh '+(idx+1)+'. Chạm ảnh để xem lớn.';
-  $('#picStatus').textContent='Đã thay ảnh tháng '+(9+idx)+'. Tải bản đã chỉnh để giữ ảnh.';
-  swapping=false
- }else exportFilm(pending)
- }catch{$('#printMsg').textContent='Hãy thử ảnh JPG hoặc PNG.'}
+$('#printAgain').onclick=()=>{if(printing)return;printN++;printStrip()};
+new MutationObserver(()=>{const b=$('#booth');if(b.classList.contains('on')){if(!b.dataset.p){b.dataset.p=1;setTimeout(printStrip,450)}}else delete b.dataset.p}).observe($('#booth'),{attributes:true,attributeFilter:['class']});
+$('#saveStrip').onclick=()=>{
+ if(printing||!curSet.length){pmsg.textContent='Chờ ảnh in xong rồi lưu nhé.';return}
+ const c=canvasOf(640,1900),p=c.getContext('2d');p.fillStyle='#fbf3e0';p.fillRect(0,0,640,1900);
+ curSet.forEach((r,k)=>{
+  const x=40,y=40+k*580,w=560,h=500;p.fillStyle='#1c1510';p.fillRect(x,y,w,h);
+  const img=r.img||r.artImg;
+  if(img){const sw=r.img?img.width:img.width/3,sx=r.img?0:r.art*img.width/3,sc=Math.max(w/sw,h/img.height);
+   p.save();p.beginPath();p.rect(x,y,w,h);p.clip();try{p.filter='sepia(.3) contrast(1.05) saturate(1.1)'}catch(e){}
+   p.drawImage(img,sx+(sw-w/sc)/2,(img.height-h/sc)/2,w/sc,h/sc,x,y,w,h);p.restore()}
+  p.fillStyle='#6b3a26';p.font='bold 28px Inter, sans-serif';p.textAlign='center';p.fillText(r.it.cap,320,y+h+48)
+ });
+ p.fillStyle='#8a3d28';p.font='italic bold 44px Lora, Georgia, serif';p.fillText('Đoan & Tô · 2026',320,1858);
+ present(c,'Photo-Booth-'+(printN%3+1)+'.png','Dải phim '+(printN%3+1)+'/3')
 };
+
 // Bộ tranh điều ước
 let currentGoal=0,startX=null;
 const deckArt=$('#gl');
@@ -2376,7 +2431,7 @@ GOALS.forEach(([name,pct],i)=>{
 function selectGoal(i){
  currentGoal=(i+3)%3;
  [...deckArt.children].forEach((b,n)=>{b.dataset.slot=(n-currentGoal+3)%3;b.tabIndex=currentGoal===n?0:-1});
- $('#pinGoal').textContent=currentGoal===dateIndex?'♥ Đã ghim':'♡ Ghim lên bưu thiếp';
+ 
  $('#wish').textContent=CONTENT.MILESTONES[currentGoal]
 }
 deckArt.onpointerdown=e=>{if(e.isPrimary)startX=e.clientX};
@@ -2387,9 +2442,6 @@ deckArt.onpointerup=e=>{
    function stop(evt){evt.stopPropagation()}setTimeout(()=>deckArt.removeEventListener('click',stop,true),250)
  }startX=null
 };
-$('#prevGoal').onclick=()=>selectGoal(currentGoal-1);
-$('#nextGoal').onclick=()=>selectGoal(currentGoal+1);
-$('#pinGoal').onclick=()=>{dateIndex=currentGoal;selectGoal(currentGoal);paintCard();sparkle($('#pinGoal'))};
 selectGoal(0);
 function updateDays(d){
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -2400,6 +2452,43 @@ function updateDays(d){
 if(document.fonts){
  Promise.all([document.fonts.load('italic bold 54px Lora'),document.fonts.load('bold 33px Lora'),document.fonts.load('bold 36px Inter')]).then(paintCard).catch(()=>{})
 }
+
+// ===== Đoán số =====
+const G=[
+ {q:'Mình đã yêu nhau bao nhiêu ngày?',unit:'ngày',guess:()=>Math.max(10,Math.round(days(new Date('2026-09-10'),new Date())*.6/5)*5),ans:()=>days(new Date('2026-09-10'),new Date())},
+ {q:'Năm nay mình được ở bên nhau bao nhiêu ngày?',unit:'ngày',guess:()=>25,ans:()=>16},
+ {q:'Mình đã tiễn nhau ở sân bay mấy lần?',unit:'lần',guess:()=>5,ans:()=>3}
+];
+const gd=$('#gdeck'),gr=$('#gresult'),gcol=['#b4442d','#23695f','#c98a1d'];let gi=0,gscore=0,gbusy=false;
+function gRender(){
+ gd.replaceChildren();
+ if(gi>=G.length){gd.innerHTML='<div class="gcard done"><small>Xong rồi!</small><b>'+gscore+'/'+G.length+'</b><p>'+(gscore===G.length?'Đoán trúng hết, hiểu nhau ghê.':'Chưa trúng hết cũng không sao, còn cả năm sau mà.')+'</p><em>Bấm “Tiếp” để xem tổng kết ›</em></div>';$('#gbtns').hidden=true;gr.textContent='';return}
+ G.slice(gi,gi+2).reverse().forEach((g,k,a)=>{
+  const top=k===a.length-1,c=document.createElement('div'),n=G.indexOf(g);
+  c.className='gcard'+(top?' top':'');c.style.setProperty('--c',gcol[n%3]);
+  c.innerHTML='<small>Thẻ '+(n+1)+'/'+G.length+'</small><p>'+g.q+'</p><b>'+g.guess()+' '+g.unit+'</b><em>Đáp án nhiều hơn hay ít hơn?</em><i class="sw l">ÍT HƠN</i><i class="sw r">NHIỀU HƠN</i>';
+  gd.append(c);if(top)gDrag(c)
+ })
+}
+function gDrag(c){let x0=null,dx=0;
+ c.onpointerdown=e=>{x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+ c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform='translateX('+dx+'px) rotate('+dx/16+'deg)';c.dataset.dir=dx>25?'r':dx<-25?'l':''};
+ c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>70)gDecide(dx>0?1:-1,c);else{c.style.transition='transform .25s';c.style.transform='';c.dataset.dir=''}dx=0}
+}
+function gDecide(dir,c){
+ if(gbusy||gi>=G.length)return;gbusy=true;const g=G[gi],ans=g.ans(),right=(dir>0)===(ans>g.guess());if(right)gscore++;
+ c=c||gd.querySelector('.top');c.style.transition='transform .5s,opacity .5s';c.style.transform='translateX('+dir*560+'px) rotate('+dir*26+'deg)';c.style.opacity=0;
+ gr.textContent=(right?'✓ Đúng rồi! ':'✗ Chưa đúng. ')+'Đáp án là '+ans+' '+g.unit+'.';popPaper(gr);
+ setTimeout(()=>{gi++;gbusy=false;gRender()},1300)
+}
+$$('#gbtns button').forEach(b=>b.onclick=()=>gDecide(+b.dataset.d));gRender();
+// ===== Đếm ngược =====
+const tgt=new Date('2027-02-07T00:00:00+07:00');
+function cdTick(){const t=Math.max(0,Math.floor((tgt-new Date())/1000)),z=n=>String(n).padStart(2,'0');
+ $('#cdH').textContent=z(Math.floor(t/3600)%24);$('#cdM').textContent=z(Math.floor(t/60)%60);$('#cdS').textContent=z(t%60)}
+setInterval(cdTick,1000);cdTick();
+// ===== Đĩa than cuối =====
+loadPhoto(idOf(PHOTOS.p4),1000).then(img=>{const e=$('#disc .pic');if(img)e.style.backgroundImage='url("'+img.src+'")';else e.classList.add('fb')});
 go(0);openMusic();requestAnimationFrame(tick);
 }
 runWrapped(CONTENT);</script>
