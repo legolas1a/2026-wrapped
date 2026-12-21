@@ -985,6 +985,70 @@ body{background-color:#38251c}
 #disc .arm:after{content:'';position:absolute;bottom:-8px;left:-5px;width:19px;height:16px;border-radius:3px;background:#2a2220}
 @keyframes discspin{to{transform:rotate(360deg)}}
 </style>
+<style>
+/* ---- v3 ---- */
+#editor,#exporter #download{display:none!important}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));translate:-50% 20px;opacity:0;pointer-events:none;background:#1d5046;color:#fff4d8;padding:12px 20px;border-radius:26px;font:700 14px var(--sans);box-shadow:0 8px 20px #0006;transition:.3s;z-index:300;max-width:88vw;text-align:center}
+#toast.on{opacity:1;translate:-50% 0}
+/* đoán số */
+#app #guess{background:radial-gradient(circle at 15% 8%,#ffd166aa,transparent 42%),radial-gradient(circle at 95% 95%,#7c5cffcc,transparent 50%),linear-gradient(160deg,#ff8a5c,#ff3d81 52%,#5b3fd1)!important;gap:10px}
+#app #guess:before,#app #guess:after,#guess .tag{display:none!important}
+#app #guess h2{color:#fff;text-align:center;font-size:clamp(24px,7.4vw,31px);text-shadow:0 2px 0 #0003;margin:0}
+#app #guess h2 em{color:#ffe14d}
+#guess .playbox{display:flex;flex-direction:column;align-items:center;gap:14px;background:none;border:0;box-shadow:none;padding:0}
+#gdots{display:flex;gap:8px}#gdots i{width:34px;height:6px;border-radius:3px;background:#ffffff59;transition:.3s}
+#gdots i.cur{background:#fff}#gdots i.ok{background:#2de2c5}#gdots i.no{background:#ff6b6b}
+#guess #gdeck{position:relative;width:min(100%,320px);height:clamp(300px,46dvh,400px);margin:0}
+.gc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 18px;text-align:center;border-radius:32px;color:#fff;background:var(--g);box-shadow:0 18px 34px #2a0f4a66,inset 0 0 0 3px #ffffff55;touch-action:none;user-select:none;transform:scale(.93) translateY(14px);overflow:hidden}
+.gc.top{transform:none;cursor:grab}
+.gc .em{font-size:58px;line-height:1;filter:drop-shadow(0 6px 6px #0003)}
+.gc small{font:800 11px var(--sans);letter-spacing:2.5px;opacity:.9}
+.gc p{font:700 clamp(18px,5.2vw,22px)/1.3 var(--disp);margin:0;color:#fff}
+.gc b{font:900 clamp(56px,17vw,78px)/1 var(--disp);text-shadow:0 4px 0 #0002;color:#fff}
+.gc b u{display:block;font:700 18px var(--sans);text-decoration:none;opacity:.92;letter-spacing:1px;margin-top:2px}
+.gc .sw,.wc .sw{position:absolute;top:18px;padding:5px 11px;border-radius:10px;background:#fff;font:800 13px var(--sans);font-style:normal;opacity:0;transition:.15s;z-index:3}
+.gc .sw.l,.wc .sw.l{left:14px;color:#d63b5f;transform:rotate(-10deg)}.gc .sw.r,.wc .sw.r{right:14px;color:#1b8f6b;transform:rotate(10deg)}
+.gc[data-dir=l] .sw.l,.gc[data-dir=r] .sw.r,.wc[data-dir=l] .sw.l,.wc[data-dir=r] .sw.r{opacity:1}
+.gc .stamp{position:absolute;inset:0;display:grid;place-content:center;gap:6px;font:900 34px var(--disp);color:#fff;opacity:0;transition:.2s;pointer-events:none}
+.gc.show .stamp{opacity:1}.gc .stamp small{font-size:16px;letter-spacing:1px}
+.gc.done b{font-size:96px}
+#gkeys{display:flex;gap:10px}#gkeys button{min-height:46px;border-radius:24px;border:0;padding:8px 20px;font:800 14px var(--sans);background:#ffffffe6;color:#a3243f;box-shadow:0 6px 14px #0003}
+/* wishlist */
+#future .playbox{display:flex;flex-direction:column;align-items:center;gap:12px}
+#wdeck{position:relative;width:min(100%,310px);height:clamp(290px,42dvh,380px)}
+.wc{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:26px;background:#fff8e8;border:6px solid #fff8e8;overflow:hidden;box-shadow:0 16px 30px #3a1d0f55;touch-action:none;user-select:none;transform:scale(.94) translateY(12px)}
+.wc.top{transform:none;cursor:grab}
+.wc .wimg{flex:1;min-height:0;background:var(--artwork) var(--ax) center/300% auto no-repeat,#6b3a26;border-radius:18px 18px 0 0}
+.wc .wtxt{display:grid;gap:2px;padding:12px 10px;text-align:center;background:var(--b);color:#fff;border-radius:0 0 18px 18px}
+.wc .wtxt em{font-style:normal;font-size:26px}.wc .wtxt b{font:800 19px var(--disp);color:#fff}.wc .wtxt span{font:13px var(--sans);opacity:.95}
+.wc.end{align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;background:linear-gradient(150deg,#ffb347,#ff5e62);transform:none}
+.wc.end b{font:900 80px var(--disp);color:#fff}.wc.end p{font:700 18px var(--disp);margin:0;color:#fff}
+.wc.end button{min-height:44px;border:0;border-radius:24px;padding:8px 20px;font:800 14px var(--sans);background:#fff;color:#c0392b}
+#wbox{width:min(100%,330px);min-height:56px;padding:8px 12px;border-radius:16px;background:#fff6e0;box-shadow:inset 0 0 0 2px #ff7a5988;text-align:center}
+#wbox>b{display:block;font:800 12px var(--sans);letter-spacing:1.5px;color:#b13a2b;margin-bottom:6px}
+#wlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#wlist span{background:#ffe0d2;color:#8a2d1d;padding:4px 10px;border-radius:14px;font:700 12px var(--sans);animation:wpop .4s}
+@keyframes wpop{from{transform:scale(.3);opacity:0}}
+/* nickname */
+#app .nick{font-size:clamp(36px,11vw,50px);line-height:1.2}
+#app .s:is([data-page="12"],[data-page="14"]) .ph{--bb:14px}
+/* bưu thiếp to hơn */
+#app #post{padding-inline:6px!important;gap:6px}
+#app #post h2{font-size:21px;margin:0}#app #post .sm{display:none!important}
+#app #post #card{width:min(100%,calc((100dvh - 255px)*1080/1360))!important}
+#app #post #saveCard{position:static;margin-top:0;min-height:50px}
+/* đĩa than + bìa */
+#disc{--S:min(52vw,34dvh,240px);position:relative;width:calc(var(--S)*1.55);height:calc(var(--S)*1.12);margin:12px auto;background:none;animation:none}
+#disc .sleeve{position:absolute;left:0;top:0;width:var(--S);height:calc(var(--S)*1.12);display:flex;flex-direction:column;padding:8px 8px 0;background:#fff8e8;border-radius:4px;box-shadow:0 12px 24px #2b150a77,0 0 0 1px #0002;z-index:2;transform:rotate(-3deg)}
+#disc .cover{flex:1;min-height:0;border-radius:2px;background:#6b3a26 center 25%/cover no-repeat}
+#disc .cover.fb{background-image:var(--artwork);background-size:300% auto;background-position:50% center}
+#disc .cap{height:32px;display:grid;place-items:center;font:italic 700 14px var(--disp);color:#7a2d1d}
+#disc .rec{position:absolute;right:0;top:calc(var(--S)*.06);width:var(--S);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2b2522 0 30%,#0e0b0a 31%);box-shadow:0 10px 22px #2b150a77,0 0 0 3px #1c1714;animation:discspin 9s linear infinite;overflow:hidden;z-index:1}
+#disc .gv{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 2px,#ffffff0d 2px 3px)}
+#disc .lbl{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(#0e0b0a 0 5%,#e8473b 6%);box-shadow:inset 0 0 0 3px #f7d591;color:#ffebc9;font:700 8px var(--sans);letter-spacing:1px}
+#disc .lbl em{font:normal 18px Georgia}
+#disc .sheen{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,#fff0 0 10%,#ffffff4d 14%,#fff0 20% 58%,#ffffff33 63%,#fff0 69%);animation:discspin 9s linear infinite reverse}
+</style>
 </head><body><template id="fontLicenses">Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -1280,26 +1344,26 @@ const CONTENT = {
   PRINTS: ["","",""],
   // Các lời nhắn mới và gợi ý hẹn hò
   STATIONS: [
-    [89.5, "Buổi sáng", "Đoan ơi, dậy thôi. Em gọi để đánh thức chị, rồi lại muốn nằm nghe chị ngái ngủ thêm năm phút."],
-    [97.1, "Giữa ngày", "Hôm nay có một chuyện bé tí. Em vừa nghĩ, tối nay nhất định phải kể cho chị nghe."],
-    [105.5, "Đêm muộn", "Chị cứ ngủ trước đi. Em muốn ở lại đầu dây bên này thêm một chút."]
+    [89.5, "Nhắc nhở hàng ngày", "Nhớ ăn uống đầy đủ và hôn em nhiều xíu nhé. Em luôn ở đây. 🫶"],
+    [97.1, "Khi thấy nặng đầu", "Không cần giải quyết hết mọi thứ ngay hôm nay đâu. Thở chậm lại xíu nhé🤍"],
+    [105.5, "Lúc 1% pin", "Hôm nay Đoan giỏi lắm. Giờ nghỉ ngơi thôi, em thương ❤️"]
   ],
   GROUP: "1yK-mzqz9aH6-TdON8l36XSHDpJiGTzMb",
   ROUTINE: [
-    ["Sáng", "Chị ơi, dậy thôi.", "Có một chiếc báo thức ở tận Sài Gòn. Em tắt chuông được, nhưng lại muốn nghe thêm giọng chị."],
-    ["Trưa", "Để tối kể chị nghe.", "Một chuyện bé tí ở Hà Nội cũng có người chờ nghe ở Sài Gòn."],
-    ["Tối", "Về đến nhà rồi à?", "Mỗi đứa dựng điện thoại ở một góc. Thế là hai căn phòng thành một."],
-    ["Khuya", "Chị ngủ chưa?", "Có những cuộc gọi dài nhất vào lúc chẳng đứa nào nói gì nữa."]
+    ["Sáng", "Mặt đâu, chu đít vịt lên!!!", "Báo thức chạy bằng cơm, hoạt động bền bỉ lúc 7h30 mỗi sáng. Chức năng chính là gọi đúng giờ để... chờ Đoan nướng thêm 30 phút."],
+    ["Trưa", "Đoan ăn chưa, nay bác Yến nấu món gì", "Trưa mà không hỏi han là thấy ăn mất ngon ngay"],
+    ["Tối", "Đoan về chưa?", "Mỗi đứa dựng điện thoại ở một góc. Thế là hai căn phòng trở thành một."],
+    ["Khuya", "Hôn đi rồi em kể truyện cho Đoan ngủ", "Chuẩn bị truyện tâm huyết lắm nhưng 30s là Đoan hipo rồi"]
   ],
-  MILESTONES: ["Cùng dậy sớm, đón mây ở Tà Xùa.", "Cùng đi chợ hoa, mua một cành đào.", "Một ngày, mình chỉ cần đi qua phòng bên để gọi nhau dậy."],
-  FACTS: ["Từ ngày 10 tháng 9, chữ “mình” có thêm một người.", "Mười sáu ngày không cần kê điện thoại lên gối.", "Ba lần về một mình. Lần nào cũng ước sân bay xa thêm chút nữa.", "Có những điều em vẫn muốn nói thêm một lần. Em yêu chị."],
+  MILESTONES: ["Rong ruổi Mộc Châu - Tà Xùa cùng nhau.", "Đón Giáng sinh cùng nhau.", "Nấu cơm cho nhau ăn mỗi ngày"],
+  FACTS: ["Từ ngày 10 tháng 9, chữ “mình” có thêm một người.", "Mười sáu ngày không cần kê điện thoại lên gối.", "Ba chuyến đi để được ở bên nhau. Bao nhiêu thời gian cũng chẳng bao giờ là đủ", "Em vẫn muốn nói điều này thật nhiều nữa. Em yêu Đoan."],
   // Mặt sau ảnh Instax
   NOTES: {
-    p1: "Đoan ơi, nếu được quay về hôm ấy, em sẽ đứng gần chị hơn một chút.",
-    p2: "Sau 55 ngày nhìn chị qua màn hình, cuối cùng em cũng được đứng cạnh chị.",
-    p5: "Bé bot này có một câu trả lời tự động, chỉ dành cho Đoan. Em đây, em nghe.",
-    p6: "Giờ mở cửa em thích nhất là lúc chị còn ngái ngủ, gọi em dậy mỗi sáng.",
-    p4: "Đoan của em, năm sau mình chụp thêm thật nhiều ảnh nhé. Em muốn có cả những tấm chẳng nhân dịp gì."
+    p1: "Đoan ơi, nếu được quay về hôm ấy, mình đứng gần nhau một chút nhé!",
+    p2: "Ngay giây phút thấy Đoan ở sân bay, em không bao giờ muốn để Đoan rời đi nữa",
+    p5: "Luôn lo cho Đoan từ những chi tiết nhỏ nhất, chỉ là có những tín hiệu lặng lẽ quá nên đôi khi chưa kịp né trước khi nổ.",
+    p6: "Độ nhạy cảm xúc tối đa nhưng khả năng diễn đạt tối thiểu. Luôn cảm nhận sâu sắc mọi điều nhỏ nhất, chỉ là đôi khi thương và buồn nhiều quá nên chẳng kịp dịch hết ra thành lời.",
+    p4: "Năm sau mình chụp thêm thật nhiều ảnh, quay nhiều video nhé. Em muốn lưu giữ mọi kỉ niệm với Đoan"
   },
   "PHOTOS": {
     "p1": "https://drive.google.com/file/d/13VUKhRODlzUMdG5w2csBi-DFu8UYu7nY/view?usp=sharing",
@@ -1312,21 +1376,21 @@ const CONTENT = {
     "p3d": "https://drive.google.com/file/d/1a1WGqX_QQDw-3VDuRaXnEQsaYCD4Okr0/view?usp=sharing",
     "p4": "https://drive.google.com/file/d/1LbAB_V5FTwn8X43Urw6FJGnAZpbf87LP/view?usp=sharing",
     "p5": "https://drive.google.com/file/d/1W_rQET7vnFKn4c2UJ37XV-ZjBlCBOIQ5/view?usp=sharing",
-    "p6": "https://drive.google.com/file/d/1Kgh1vt8ToIWWTc0V4u66APSeSaytMyj7/view?usp=sharing"
+    "p6": "https://drive.google.com/file/d/11pwiIO2XxgCctCWbhtRF5Vps93fp5SIL/view?usp=sharing"
   },
   "COLLAGE": [],
   "LETTERS": [
     [
-      "Open when you miss me",
-      "I'm one call away. Always. And in 52 days, I'm one hug away."
+      "Mở khi Đoan nhớ em",
+      "Cách nhau cái màn hình nhưng em vẫn luôn ở đây. Nếu nhớ quá thì cứ hôn em một cái nhé, chẳng cần lý do hay mở đầu đâu. Hẹn sớm ngày ôm Đoan thật chặt nhé ❤️"
     ],
     [
-      "Open when you can't sleep",
-      "Put your phone on the pillow. I'll stay on the line until you're asleep."
+      "Mở khi Đoan không ngủ được",
+      "Em biết hôm nay Đoan đang mệt lắm. Đừng cố ép mình phải ngủ ngay hay nghĩ thêm gì nữa. Uống ngụm nước ấm, thả lỏng vai, nhắm mắt lại chút thôi, rồi mọi thứ sẽ ổn thôi"
     ],
     [
-      "Open when you're upset",
-      "Whatever it is, we'll figure it out together. I'm on your side. Always."
+      "Mở khi mình cãi nhau",
+      "Em xin lỗi vì những lúc làm Đoan mệt và thấy lạc lõng. Em thương Đoan nhiều hơn mọi trận cãi vã này. Hết giận rồi mình lại về ôm nhau nhé."
     ]
   ],
   "GOALS": [
@@ -1344,9 +1408,9 @@ const CONTENT = {
     ]
   ],
   "MEET": [
-    "Đà Lạt, slow mornings",
+    "Đà Lạt, mãi không ra được khỏi cái giường",
     "Hanoi, officially us",
-    "Hanoi, 3 nights, 1 goodbye"
+    "Hanoi, hạnh phúc đến nứt cả ra"
   ],
   // Ảnh chụp danh sách 4 bài theo thứ tự playlist. Thời lượng theo bản thu được gửi.
   PLAYLIST: "5kXR5c7U7CacbNiX9YKkVE",
@@ -1371,11 +1435,11 @@ const CONTENT = {
   SLIDES: [
 
     // 01 · Side A · Our mixtape
-    `<section class="s t1"><span class="tag">Side A · Our mixtape</span>
+    `<section class="s t1"><span class="tag">Our story</span>
     <div class="vw">
     {{record}}</div>
     <div class="logo">Đoan &amp; Tô</div>
-    <p class="sm" data-look="1">2026 Wrapped<br><b>1,648 km</b> apart. <b>0 days</b> without each other.</p>
+    <p class="sm" data-look="1">2026 Wrapped</p>
     <div id="vu" aria-hidden="true"><i></i><i></i></div>
     <div class="amp">
     <div class="knobs">
@@ -1389,19 +1453,19 @@ const CONTENT = {
 
     // 02 · Track 01 · July 17
     `<section class="s t2"><span class="tag">Track 01 · July 17</span>
-    <h2>You didn't know it yet, but <em>this</em> is where it began.</h2>
+    <h2>Không ngờ đúng không nhưng đây là <em>this</em> nơi mọi thứ bắt đầu.</h2>
     <div class="ph" id="p1" data-cap="Jul 17 · Hanoi" data-date="’26 7 17">Photo: marketing team dinner</div>
-    <p class="sm">A team dinner in Hanoi. A company trip to Hạ Long. Two people who had no idea.</p>
+    <p class="sm">Trong buổi company trip ở Hạ Long. 2 đứa mình đều absolutely had no idea</p>
     </section>`,
 
     // 03 · findUs
     `<section class="s t2 souvenir" id="findUs">
     <span class="tag">Contact sheet · 17 July</span>
-    <h2>Tìm <em>hai đứa mình</em> trong bức ảnh này.</h2>
-    <div class="playbox" data-tip="Chạm ảnh để đánh dấu">
+    <h2>Đoan nhớ <em>hai đứa mình</em> đứng đâu không?</h2>
+    <div class="playbox" data-tip="Chạm để đánh dấu">
       <div id="finder"><div id="negative"><img id="groupPic" alt="Ảnh nhóm của Đoan và Tô" draggable="false"></div></div>
       <div id="lens"><button id="smaller" aria-label="Thu nhỏ">−</button><output id="scaleRead">1×</output><button id="larger" aria-label="Phóng to">+</button><button id="retry">Đặt lại</button></div>
-      <p class="hand" id="found" aria-live="polite">Chạm vào Đoan trước, sau đó đến Tô. Phóng to rồi kéo để tìm.</p>
+      <p class="hand" id="found" aria-live="polite">Chạm vào Đoan trước, rồi đến Tô. Phóng to rồi kéo để tìm.</p>
       <button id="choosePic" hidden>Chọn ảnh trên máy</button><input type="file" accept="image/*" hidden id="localPic"> <a id="driveLink" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
     </div>
     </section>`,
@@ -1409,14 +1473,14 @@ const CONTENT = {
     // 04 · screenDays
     `<section class="s t2 souvenir" id="screenDays">
     <span class="tag">Hà Nội × Sài Gòn · 17.07 — 10.09</span>
-    <h2>How many days <em>behind a screen?</em></h2>
+    <h2>Bao nhiêu ngày <em>behind a screen</em> để được gặp nhau trực tiếp?</h2>
     <div class="playbox scratchPaper" data-tip="Di ngón tay để cào">
       <header>LONG DISTANCE <b>№ 02</b></header>
       <div class="big" data-count="55">0</div>
       <span id="rubText">Cào lớp nhũ để tìm câu trả lời</span>
       <div id="pixels"></div>
     </div>
-    <p id="afterTV" class="hand">Từ tấm ảnh đầu tiên đến ngày chị bay ra Hà Nội, mình đã đợi nhau bao lâu?</p>
+    <p id="afterTV" class="hand">Từ tấm ảnh đầu tiên đến lúc chị bay ra Hà Nội, Đoan biết mình đã phải chờ bao nhiêu ngày không?</p>
     </section>`,
 
     // 05 · Radio
@@ -1425,23 +1489,23 @@ const CONTENT = {
     <h2>Đoan ơi, <em>chị nghe rõ không?</em></h2>
     <div class="playbox" data-tip="Chạm ống nghe">
       <button id="phone" aria-label="Nhấc máy để đọc tin nhắn"><svg viewBox="0 0 300 165" aria-hidden="true"><path fill="#812f23" d="M66 37H234L269 130Q280 157 249 157H48Q20 157 31 130Z"/><path fill="#a14432" d="M73 42H227L249 128H51Z"/><circle cx="150" cy="92" r="54" fill="#e7bc79"/><g id="dial"></g><circle cx="150" cy="92" r="26" fill="#f7e6c0"/><text x="150" y="101" text-anchor="middle" font-size="26" fill="#933b29">♥</text><path id="receiver" fill="#352c26" d="M22 34Q33 0 150 0T278 34L274 56Q236 62 209 49L207 30Q150 17 93 30L91 49Q64 62 26 56Z"/></svg></button>
-      <div class="paperNote" id="air" aria-live="polite">Reng reng… Chạm vào ống nghe để đọc lời nhắn của em.</div>
+      <div class="paperNote" id="air" aria-live="polite">Reng reng… Chạm vào ống nghe để đọc tin nhắn của Tô đi.</div>
     </div>
     </section>`,
 
     // 06 · Track 03 · September 10
     `<section class="s t3"><span class="tag">Track 03 · September 10</span>
-    <h2>Tô asked all August.<br><em>Đoan flew in to say yes.</em></h2>
+    <h2>Tô ngỏ lời trong tháng 8.<br><em>Đoan bay ra HN và said YES</em></h2>
     <div class="ph r" id="p2" data-cap="Sep 10" data-date="’26 9 10">Photo: Sep 10, Hanoi</div>
-    <p class="sm">Said face to face, in a hotel room, the way it should be. Officially us.</p>
+    <p class="sm">Said face to face, ngay đêm đầu tiên ở với nhau. Officially us 🤝</p>
     </section>`,
 
     // 07 · journey
     `<section class="s t2 souvenir" id="journey">
-    <span class="tag">Để được gần nhau · 2026</span>
-    <div class="playbox miles" data-tip="Chạm từng dấu mốc">
+    <span class="tag">Để được bên nhau · 2026</span>
+    <div class="playbox miles" data-tip="Chạm vào từng mốc">
       <div id="odometer">≈ <strong data-count="7530" data-sep="1">0</strong> km</div>
-      <p class="roadText">Đủ để hai đứa đi từ Sài Gòn lên Đà Lạt <em>25 lần</em> mà vẫn còn dư chừng 30 km.</p>
+      <p class="roadText">bằng với khoảng cách từ Hà Nội đến <em>Ai Cập</em> đấy.</p>
       <div id="road">
        <svg viewBox="0 0 340 178" aria-hidden="true">
         <path d="M32 132 C28 26 250 150 277 62" fill="none" stroke="#fff4d2" stroke-width="4" stroke-dasharray="3 6" stroke-linecap="round" id="roadPath"/>
@@ -1453,7 +1517,6 @@ const CONTENT = {
        </svg>
       </div>
       <div id="legs"></div><p id="log" aria-live="polite"></p>
-      <small class="distanceNote">Ước tính cả lượt đi và về · Sài Gòn – Đà Lạt ≈ 300 km mỗi chiều.</small>
     </div>
     </section>`,
 
@@ -1467,13 +1530,13 @@ const CONTENT = {
     </section>`,
 
     // 08b · guess
-    `<section class="s t2 souvenir" id="guess">
-    <span class="tag">Guess the numbers · 3 cards</span>
-    <h2>Đoán xem, <em>con số nào đúng?</em></h2>
-    <div class="playbox" data-tip="Vuốt trái / phải">
+    `<section class="s t2" id="guess">
+    <span class="tag">Guess</span>
+    <h2>Đoán xem, <em>số nào đúng?</em></h2>
+    <div class="playbox" data-tip="Vuốt trái hoặc phải">
+      <div id="gdots"><i></i><i></i><i></i></div>
       <div id="gdeck"></div>
-      <p id="gresult" class="hand" aria-live="polite">Vuốt phải nếu đáp án nhiều hơn, vuốt trái nếu ít hơn.</p>
-      <div id="gbtns"><button data-d="-1">‹ Ít hơn</button><button data-d="1">Nhiều hơn ›</button></div>
+      <div id="gkeys"><button data-d="-1">‹ Ít hơn</button><button data-d="1">Nhiều hơn ›</button></div>
     </div>
     </section>`,
 
@@ -1485,10 +1548,10 @@ const CONTENT = {
       <div id="facts">
         <button><b data-since="2026-09-10">0</b>ngày yêu nhau</button>
         <button><b>16</b>ngày bên nhau</button>
-        <button><b>3</b>lần tiễn ở sân bay</button>
+        <button><b>3</b>chuyến đi cùng nhau</button>
         <button><b>∞</b>lần nói yêu</button>
       </div>
-      <p class="hand" id="factText" aria-live="polite">Chạm một con số để đọc điều em nhớ nhất.</p>
+      <p class="hand" id="factText" aria-live="polite">Chạm một con số.</p>
     </div>
     </section>`,
 
@@ -1505,7 +1568,7 @@ const CONTENT = {
 
     // 11 · Hidden track · 1 of 2
     `<section class="s t3" data-look="7"><span class="tag">Hidden track · 1 of 2</span>
-    <h2>In Đoan's phone,<br>Tô is saved as…</h2>
+    <h2>Tặng Tô<br>danh hiệu</h2>
     <div class="vw">
     <button type="button" aria-label="Mở đáp án" class="vinyl q" data-look="8"><i>?</i></button></div>
     <p class="sm">Chạm vào đĩa để bật mí</p>
@@ -1513,9 +1576,9 @@ const CONTENT = {
 
     // 12 · Now playing · 1 of 2
     `<section class="s t2"><span class="tag">Now playing · 1 of 2</span>
-    <div class="ph" id="p5" data-cap="bé bot của Đoan" data-date="’26">Photo: Tô</div>
-    <div class="nick">bé bot của Đoan</div>
-    <p class="sm" data-look="1">Always online. Always replies. Never sleeps before saying goodnight.</p>
+    <div class="ph" id="p5" data-cap="" data-date="">Photo: Tô</div>
+    <div class="nick">Radar dò mìn cảm xúc</div>
+    <p class="sm" data-look="1">Luôn chủ động giữ lửa nhưng nhiều khi lại vô tình chọc điên người yêu mà không biết</p>
     </section>`,
 
     // 13 · Hidden track · 2 of 2
@@ -1528,15 +1591,15 @@ const CONTENT = {
 
     // 14 · Now playing · 2 of 2
     `<section class="s t3"><span class="tag">Now playing · 2 of 2</span>
-    <div class="ph r" id="p6" data-cap="Hộ kinh doanh Đoan" data-date="’26">Photo: Đoan</div>
-    <div class="nick">Hộ kinh doanh Đoan</div>
-    <p class="sm" data-look="1">Sole owner and operator of one very loved Tô.</p>
+    <div class="ph r" id="p6" data-cap="" data-date="">Photo: Đoan</div>
+    <div class="nick">Nữ hoàng "tùy Tô"/div>
+    <p class="sm" data-look="1">Thương yêu rất nhiều nhưng thích giao tiếp bằng hệ mật mã. Tô không hiểu là dỗi ngay!</p>
     </section>`,
 
     // 15 · routine
     `<section class="s t2 souvenir" id="routine">
     <span class="tag">Side B · 24 hours</span>
-    <h2>Two cities. <em>One routine.</em></h2>
+    <h2>2 thành phố. <em>1 thời gian biểu duy nhất.</em></h2>
     <div class="playbox" data-tip="Kéo từ sáng đến đêm">
       <div id="windowView"><div class="skyDust" aria-hidden="true"></div><i></i><b>HÀ NỘI</b><b>SÀI GÒN</b><div id="roofs"></div></div>
       <input type="range" min="0" max="3" value="0" id="sunTime" aria-label="Thời điểm trong ngày">
@@ -1555,16 +1618,16 @@ const CONTENT = {
     // 17 · letters
     `<section class="s t2 souvenir" id="letters">
     <span class="tag">Hà Nội　✈　Sài Gòn</span>
-    <h2>Little letters for <em>the long nights</em></h2>
+    <h2>Vài lời nhắn gửi đến <em>Đoan của em</em></h2>
     <div id="lt" data-tip="Chạm thư để mở"></div>
     </section>`,
 
     // 18 · booth
     `<section class="s t2 souvenir" id="booth">
     <span class="tag">Instant camera · 03 frames</span>
-    <h2>Ba lần gặp, <em>một dải phim.</em></h2>
+    <h2>In dảo phim để <em>wrap up our 2026</em></h2>
     <div class="playbox" data-tip="Bấm In dải mới">
-      <div id="cam"><div class="cbody"><i class="stripe"></i><i class="lens"></i><i class="flash"></i><b>Đ + T · 600</b></div><div class="slot"></div></div>
+      <div id="cam"><div class="cbody"><i class="stripe"></i><i class="lens"></i><i class="flash"></i></div><div class="slot"></div></div>
       <div id="printOut"><div id="filmStrip"></div></div>
       <div class="filmtools"><button id="printAgain">↻ In dải mới</button><button id="saveStrip">Lưu dải này ↓</button></div>
       <small id="printMsg">Máy đang khởi động…</small>
@@ -1573,31 +1636,30 @@ const CONTENT = {
 
     // 19 · future
     `<section class="s t2 souvenir" id="future">
-    <span class="tag">Our plans · 2027</span>
-    <h2>Things we're <em>building together</em></h2>
-    <div class="playbox" data-tip="Vuốt để đổi tranh">
-      <div id="gl"></div><p class="hand swipeHint">‹ vuốt để xem điều ước tiếp theo ›</p>
-      <p class="hand" id="wish"></p>
+    <span class="tag">Kế hoạch 2027</span>
+    <h2>Mình sẽ cùng nhau làm gì trong <em>2027</em>?</h2>
+    <div class="playbox" data-tip="Vuốt phải để cất vào wishlist">
+      <div id="wdeck"></div>
+      <div id="wbox"><b>♥ WISHLIST 2027 · <span id="wcount">0</span>/5</b><div id="wlist"></div></div>
     </div>
     </section>`,
 
     // 20 · calendar
     `<section class="s t2 souvenir" id="calendar">
     <span class="tag">07 — 14 tháng 2 · 2027</span>
-    <h2>Hẹn chị <em>ở Hà Nội.</em></h2>
+    <h2>Hẹn Đoan <em>ở Hà Nội </em> nhé!</h2>
     <div class="winter"><u style="left:32%;animation-delay:-5.3s;animation-duration:7.8s;--d:57px"></u><u style="left:79%;animation-delay:-4.3s;animation-duration:10.5s;--d:17px"></u><u style="left:3%;animation-delay:-8.2s;animation-duration:9.8s;--d:10px"></u><u style="left:31%;animation-delay:-1.7s;animation-duration:11.3s;--d:9px"></u><u style="left:72%;animation-delay:-4.3s;animation-duration:10.8s;--d:-41px"></u><u style="left:31%;animation-delay:-5.7s;animation-duration:12.2s;--d:6px"></u><u style="left:51%;animation-delay:-6.7s;animation-duration:11.0s;--d:-52px"></u><u style="left:22%;animation-delay:-6.8s;animation-duration:10.5s;--d:-22px"></u><u style="left:5%;animation-delay:-7.4s;animation-duration:8.6s;--d:16px"></u><u style="left:94%;animation-delay:-8.3s;animation-duration:9.3s;--d:40px"></u><u style="left:56%;animation-delay:-3.6s;animation-duration:11.8s;--d:-4px"></u><u style="left:19%;animation-delay:-7.9s;animation-duration:7.6s;--d:-43px"></u><u style="left:65%;animation-delay:-2.0s;animation-duration:12.8s;--d:-5px"></u><u style="left:82%;animation-delay:-7.7s;animation-duration:9.5s;--d:46px"></u><u style="left:51%;animation-delay:-5.2s;animation-duration:10.2s;--d:-8px"></u><u style="left:76%;animation-delay:-2.1s;animation-duration:9.0s;--d:57px"></u><i class="mist" aria-hidden="true"></i>
       <div class="bpass"><span>SGN ✈ HAN</span><strong>07 FEB 2027</strong><small>BOARDING · SEAT 1A + 1B · GATE ♥</small></div>
       <div class="cdwrap"><div><span id="dateLead">Chỉ còn</span><b data-days="2027-02-07">0</b><small>ngày nữa</small></div>
       <div class="hms"><i><em id="cdH">00</em>giờ</i><i><em id="cdM">00</em>phút</i><i><em id="cdS">00</em>giây</i></div></div>
       <p>Hà Nội　·　Mộc Châu　·　Tà Xùa</p></div>
     <div class="mini" aria-label="Lịch tháng 2 năm 2027"><b>THÁNG 2 · 2027</b><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span><i class="">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="in d7">7</i><i class="in">8</i><i class="in">9</i><i class="in">10</i><i class="in">11</i><i class="in">12</i><i class="in">13</i><i class="in">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i></div>
-    <p class="hand">Sáng ấy, em muốn được gọi chị dậy bằng một cái ôm.</p>
     </section>`,
 
     // 21 · Postcard
     `<section class="s t2 extra" id="post">
     <span class="tag">Air mail · SGN → HAN</span>
-    <h2>Đến lượt chị <em>viết cho em.</em></h2>
+    <h2>Đến lượt Đoan <em>viết cho em</em> đấy!</h2>
     <p class="sm">Viết hoặc vẽ lên giấy bằng ngón tay.</p>
     <div class="playbox" data-tip="Vẽ bằng ngón tay">
       <canvas id="card" width="1080" height="1360" aria-label="Bưu thiếp từ Đoan gửi Tô"></canvas>
@@ -1610,8 +1672,8 @@ const CONTENT = {
     `<section class="s t1" id="fin"><span class="tag">That's a wrap</span>
     <h2>Thank you for being my <em>favourite place</em> in 2026.</h2>
     <div class="ph" id="p4" hidden data-cap="2026" data-date="’26 ♥">Photo: our best one</div>
-    <div id="disc" role="img" aria-label="Ảnh của hai đứa in trên đĩa than"><div class="plate"><div class="pic"></div><i class="gv"></i><span class="lbl"><b>SIDE A</b><em>♥</em><small>45 RPM</small></span></div><i class="sheen"></i><i class="arm"></i></div>
-    <p class="sm">With love,<br><b>bé bot của Đoan</b> → <b>Hộ kinh doanh Đoan</b></p>
+    <div id="disc" role="img" aria-label="Đĩa than và bìa ảnh của hai đứa"><div class="rec"><i class="gv"></i><span class="lbl"><b>SIDE A</b><em>♥</em><small>45 RPM</small></span><i class="sheen"></i></div><div class="sleeve"><div class="cover"></div><div class="cap">Đoan &amp; Tô · 2026</div></div></div>
+    <p class="sm">Love you, my partner ❤️ <br><b>Radar dò mìn cảm xúc</b> → <b>Nữ hoàng "tùy Tô"</b></p>
     <div class="endButtons"><button class="btn" id="re">↺ Replay</button><button class="btn" id="story">Instagram Story ↗</button></div>
     </section>`,
   ]
@@ -1740,7 +1802,7 @@ launch.onclick=()=>openMusic();
 pauseBtn.onclick=()=>{paused=!paused;pauseBtn.textContent=paused?'▶ Tiếp tục':'Ⅱ Tạm dừng';$('#status').textContent=paused?'Đã dừng':'Giữ để dừng'};
 $('#deskBack').onclick=$('#back').onclick=()=>step(-1);$('#deskNext').onclick=$('#next').onclick=()=>step(1);
 $$('.q').forEach(b=>b.onclick=()=>go(cur+1));
-$$('[data-i]').forEach(b=>b.addEventListener('click',()=>{S[cur].querySelectorAll('button.row').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#status').textContent='Xem thêm hoặc đi tiếp'}));
+$$('[data-i]').forEach(b=>b.addEventListener('click',()=>{S[cur].querySelectorAll('button.row').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#status').textContent='Chọn từng chuyến đi để xem'}));
 app.addEventListener('pointerdown',e=>{
  if(!started||exporter.open||mail.open||zoom.open||mix.open||!e.isPrimary||e.button!==0||e.target.closest('button,a,input,label,select,textarea,.playbox,[data-play]'))return;
  holding=true;touch={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId};app.setPointerCapture(e.pointerId)
@@ -1946,7 +2008,7 @@ ctx.font='22px monospace';ctx.fillText('✦   ĐOAN  ×  TÔ   ✦',320,148);
 const coating=ctx.getImageData(0,0,640,208);let scratch=null;
 function reveal(){
  if(foil.hidden)return;
- foil.hidden=true;scratch=null;showDays(true);ticket.dataset.tip='Đã bật mí ♥';sync();sparkle(ticket);
+ foil.hidden=true;scratch=null;showDays(true);ticket.dataset.tip='Đã bật mí ♥';sync();sparkle(ticket);fireworks();
 }
 ticket.dataset.tip='Di tay để cào';
 foil.tabIndex=0;foil.setAttribute('aria-label','Cào bằng ngón tay hoặc nhấn Enter bằng bàn phím');
@@ -1958,7 +2020,7 @@ function checkFoil(){
  let gone=0,total=0;for(let y=2;y<208;y+=5)for(let x=2;x<640;x+=5){total++;if(px[4*(y*640+x)+3]<80)gone++}
  const f=gone/total;
  $('#rubText').textContent='Đã cào '+Math.floor(f*100)+'%';
- if(f>=.62){reveal();$('#rubText').textContent='NGÀY CHỈ GẶP NHAU QUA MÀN HÌNH'}
+ if(f>=.4){reveal();$('#rubText').textContent='NGÀY CHỈ GẶP NHAU QUA MÀN HÌNH'}
 }
 foil.onpointerdown=e=>{
  if(!e.isPrimary)return;
@@ -2172,7 +2234,7 @@ function showDays(on){
    mark.style.animationDelay=i*14+'ms';$('#pixels').append(mark)
  }
  $('#screenDays').classList.toggle('lit',on);
- $('#afterTV').textContent=on?'55 ngày chỉ thấy chị qua màn hình. Đến ngày thứ 56, em được nắm tay chị.':tvIntro;
+ $('#afterTV').textContent=on?'55 ngày chỉ được nhìn nhau qua màn hình. Ngày thứ 56, mình đã có nụ hôn đầu tiên.':tvIntro;
 }
 showDays(false);
 const handset=$('#phone');
@@ -2192,9 +2254,9 @@ handset.onclick=()=>{
  popPaper($('#air'))
 };
 const legs=[
- ['Tháng 9','Lần đầu chị bay ra Hà Nội. Em đợi 55 ngày để được đứng cạnh chị.','2.310 km',0,1],
+ ['Tháng 9','Lần đầu chị bay ra Hà Nội. Em đợi 55 ngày để được nắm tay chị.','2.310 km',0,1],
  ['Tháng 10','Chị lại bay ra. Cũng một đường bay, em vẫn hồi hộp như lần đầu.','2.310 km',0,1],
- ['Tháng 11','Lần này em vào Sài Gòn. Rồi hai đứa lên Đà Lạt, sáng mở mắt ra là thấy chị.','2.910 km',1,0]
+ ['Tháng 11','Lần này em vào Sài Gòn. Rồi 2 đứa đi Đà Lạt, sáng mở mắt ra là thấy Đoan bên cạnh.','2.910 km',1,0]
 ];
 let ride=0;
 function tripPage(i){
@@ -2208,8 +2270,8 @@ function tripPage(i){
  function fly(now){
   if(id!==ride||!S[cur].contains(path))return;
   const m=quiet.matches?2400:Math.max(0,now-start);
-  const road=i===2&&m>=1760,route=road?hill:path,marker=road?car:jet;
-  const len=route.getTotalLength(),t=Math.min(1,road?(m-1760)/1150:m/1760);
+  const road=i===2&&m>=2150,route=road?hill:path,marker=road?car:jet;
+  const len=route.getTotalLength(),t=Math.min(1,road?(m-2150)/1400:m/2150);
   const progress=(1-Math.cos(t*Math.PI))/2,at=(road?progress:from+(to-from)*progress)*len;
   const p=route.getPointAtLength(at),q=route.getPointAtLength(Math.max(0,at-1)),r=route.getPointAtLength(Math.min(len,at+1));
   const angle=road?-6:Math.atan2(r.y-q.y,r.x-q.x)*180/Math.PI+(from>to?180:0);
@@ -2250,6 +2312,28 @@ async function saveOut(e){
  try{await dlCap.save({filename:outFile.name,data:outFile});$('#outMsg').textContent='Đã gửi lệnh lưu ảnh.'}
  catch(err){if(err&&err.code==='declined')return;$('#outMsg').textContent='Chưa tải trực tiếp được. Hãy nhấn giữ (hoặc chuột phải) vào ảnh ở trên rồi chọn Lưu ảnh.'}
 }
+function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.append(e)}
+ e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+async function saveImage(c,name,title){
+ const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){toast('Chưa tạo được ảnh, thử lại nhé');return}
+ let d=dlCap;if(!d&&window.claude&&window.claude.use){try{d=dlCap=await window.claude.use('downloads')}catch(e){}}
+ if(d){try{await d.save({filename:name,data:new File([blob],name,{type:'image/png'})});toast('✓ Đã lưu ảnh vào máy');return}
+  catch(e){if(e&&e.code==='declined'){toast('Bạn đã huỷ lưu ảnh');return}}}
+ if(window.self===window.top){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();toast('✓ Đã tải ảnh xuống máy');return}
+ present(c,name,title)
+}
+function fireworks(){
+ if(quiet.matches)return;
+ const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';
+ const dp=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*dp;c.height=H*dp;document.body.append(c);
+ const g=c.getContext('2d');g.scale(dp,dp);let ps=[],n=0;const cols=['#ffd166','#ff5e8a','#2de2c5','#7c5cff','#ff9a3c','#fff'];
+ const burst=(x,y)=>{const k=cols[Math.random()*6|0];for(let i=0;i<50;i++){const a=i/50*6.283,v=2+Math.random()*3.6;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.3?'#fff':k})}};
+ burst(W/2,H*.32);const iv=setInterval(()=>{burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4));if(++n>=6)clearInterval(iv)},380);
+ let last=performance.now();(function f(t){const dt=Math.min(2,(t-last)/16.7);last=t;
+  g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.06*dt;p.vx*=.985;p.l-=.013*dt;g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.4,0,6.283);g.fill()}
+  g.globalAlpha=1;if(ps.length||n<6)requestAnimationFrame(f);else c.remove()})(last)
+}
 function present(c,name,title,auto=false){
  const url=c.toDataURL('image/png');
  $('#exportImage').src=url;$('#exportTitle').textContent=title;download.download=name;download.href=url;
@@ -2258,7 +2342,7 @@ function present(c,name,title,auto=false){
  outFile=new File([bytes],name,{type:'image/png'});download.onclick=saveOut;
  const can=!!navigator.canShare?.({files:[outFile]});
  send.hidden=!can;
- $('#outMsg').textContent='Cách chắc chắn nhất: nhấn giữ vào ảnh (máy tính: chuột phải) rồi chọn Lưu ảnh. '+(name.includes('Story')?'Sau đó đăng lên Tin Instagram.':'');
+ $('#outMsg').textContent='Nhấn giữ vào ảnh (máy tính: chuột phải) rồi chọn Lưu ảnh. '+(name.includes('Story')?'Sau đó đăng lên Tin Instagram.':'');
  if(!exporter.open)exporter.showModal();
  if(auto)download.click()
 }
@@ -2267,7 +2351,7 @@ send.onclick=async()=>{
  catch(err){if(err.name!=='AbortError')$('#outMsg').textContent='Hãy tải PNG hoặc nhấn giữ ảnh để lưu.'}
 };
 $('#outClose').onclick=()=>exporter.close();
-$('#saveCard').onclick=()=>{paintCard();present(card,'Doan-To-2026.png','Bưu thiếp của chị',true)};
+$('#saveCard').onclick=()=>{paintCard();saveImage(card,'Doan-To-2026.png','Bưu thiếp của chị')};
 function canvasOf(w,h){
  const c=document.createElement('canvas');c.width=w;c.height=h;return c
 }
@@ -2337,7 +2421,7 @@ async function storyCard(){
  pill('55 ngày đầu qua màn hình',W/2,1776,'bold 42px Inter, sans-serif','#fff','#b0245c',-1);
  p.fillStyle='#fff';p.font='bold 30px "DejaVu Sans Mono", monospace';p.textAlign='center';
  p.fillText('17 JUL   /   10 SEP   /   2026',W/2,1868);
- present(c,'Wrapped-Story.png','Instagram Story · 1080 × 1920')
+ await saveImage(c,'Wrapped-Story.png','Instagram Story · 1080 × 1920')
  }finally{btn.textContent=label;btn.disabled=false}
 }
 $('#story').onclick=storyCard;
@@ -2417,32 +2501,9 @@ $('#saveStrip').onclick=()=>{
   p.fillStyle='#6b3a26';p.font='bold 28px Inter, sans-serif';p.textAlign='center';p.fillText(r.it.cap,320,y+h+48)
  });
  p.fillStyle='#8a3d28';p.font='italic bold 44px Lora, Georgia, serif';p.fillText('Đoan & Tô · 2026',320,1858);
- present(c,'Photo-Booth-'+(printN%3+1)+'.png','Dải phim '+(printN%3+1)+'/3')
+ saveImage(c,'Photo-Booth-'+(printN%3+1)+'.png','Dải phim '+(printN%3+1)+'/3')
 };
 
-// Bộ tranh điều ước
-let currentGoal=0,startX=null;
-const deckArt=$('#gl');
-const titles=['Mộc Châu & Tà Xùa','Một cái Tết cùng nhau','Chung một mái nhà'];
-GOALS.forEach(([name,pct],i)=>{
- const b=makeBtn('#gl','',()=>selectGoal(i===currentGoal?(i+1)%3:i));b.style.setProperty('--panel',i*50+'%');
- b.innerHTML='<span>'+titles[i]+'</span>';b.setAttribute('aria-label',titles[i]);
-});
-function selectGoal(i){
- currentGoal=(i+3)%3;
- [...deckArt.children].forEach((b,n)=>{b.dataset.slot=(n-currentGoal+3)%3;b.tabIndex=currentGoal===n?0:-1});
- 
- $('#wish').textContent=CONTENT.MILESTONES[currentGoal]
-}
-deckArt.onpointerdown=e=>{if(e.isPrimary)startX=e.clientX};
-deckArt.onpointerup=e=>{
- if(startX!==null&&Math.abs(e.clientX-startX)>32){
-   selectGoal(currentGoal+(e.clientX<startX?1:-1));
-   deckArt.addEventListener('click',stop,{capture:true,once:true});
-   function stop(evt){evt.stopPropagation()}setTimeout(()=>deckArt.removeEventListener('click',stop,true),250)
- }startX=null
-};
-selectGoal(0);
 function updateDays(d){
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const diff=days(new Date(today),new Date(d.dataset.days));
@@ -2453,42 +2514,69 @@ if(document.fonts){
  Promise.all([document.fonts.load('italic bold 54px Lora'),document.fonts.load('bold 33px Lora'),document.fonts.load('bold 36px Inter')]).then(paintCard).catch(()=>{})
 }
 
-// ===== Đoán số =====
-const G=[
- {q:'Mình đã yêu nhau bao nhiêu ngày?',unit:'ngày',guess:()=>Math.max(10,Math.round(days(new Date('2026-09-10'),new Date())*.6/5)*5),ans:()=>days(new Date('2026-09-10'),new Date())},
- {q:'Năm nay mình được ở bên nhau bao nhiêu ngày?',unit:'ngày',guess:()=>25,ans:()=>16},
- {q:'Mình đã tiễn nhau ở sân bay mấy lần?',unit:'lần',guess:()=>5,ans:()=>3}
-];
-const gd=$('#gdeck'),gr=$('#gresult'),gcol=['#b4442d','#23695f','#c98a1d'];let gi=0,gscore=0,gbusy=false;
-function gRender(){
- gd.replaceChildren();
- if(gi>=G.length){gd.innerHTML='<div class="gcard done"><small>Xong rồi!</small><b>'+gscore+'/'+G.length+'</b><p>'+(gscore===G.length?'Đoán trúng hết, hiểu nhau ghê.':'Chưa trúng hết cũng không sao, còn cả năm sau mà.')+'</p><em>Bấm “Tiếp” để xem tổng kết ›</em></div>';$('#gbtns').hidden=true;gr.textContent='';return}
- G.slice(gi,gi+2).reverse().forEach((g,k,a)=>{
-  const top=k===a.length-1,c=document.createElement('div'),n=G.indexOf(g);
-  c.className='gcard'+(top?' top':'');c.style.setProperty('--c',gcol[n%3]);
-  c.innerHTML='<small>Thẻ '+(n+1)+'/'+G.length+'</small><p>'+g.q+'</p><b>'+g.guess()+' '+g.unit+'</b><em>Đáp án nhiều hơn hay ít hơn?</em><i class="sw l">ÍT HƠN</i><i class="sw r">NHIỀU HƠN</i>';
-  gd.append(c);if(top)gDrag(c)
- })
-}
-function gDrag(c){let x0=null,dx=0;
+
+// ===== Vuốt thẻ =====
+function makeSwipe(c,cb){let x0=null,dx=0;
  c.onpointerdown=e=>{x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none'};
  c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform='translateX('+dx+'px) rotate('+dx/16+'deg)';c.dataset.dir=dx>25?'r':dx<-25?'l':''};
- c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>70)gDecide(dx>0?1:-1,c);else{c.style.transition='transform .25s';c.style.transform='';c.dataset.dir=''}dx=0}
+ c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>70)cb(dx>0?1:-1,c);else{c.style.transition='transform .25s';c.style.transform='';c.dataset.dir=''}dx=0}}
+function onEnter(id,fn){const el=$('#'+id);new MutationObserver(()=>{if(el.classList.contains('on')){if(!el._in){el._in=1;fn()}}else el._in=0}).observe(el,{attributes:true,attributeFilter:['class']})}
+// ===== Đoán số =====
+const G=[
+ {q:'Mình đã yêu nhau bao nhiêu ngày?',e:'💞',unit:'ngày',g:'linear-gradient(150deg,#ffb347,#ff5e62)',guess:()=>Math.max(10,Math.round(days(new Date('2026-09-10'),new Date())*.6/5)*5),ans:()=>days(new Date('2026-09-10'),new Date())},
+ {q:'Năm nay mình được ở bên nhau bao nhiêu ngày?',e:'🗓️',unit:'ngày',g:'linear-gradient(150deg,#3be8d0,#1f8bff)',guess:()=>25,ans:()=>16},
+ {q:'Mình đã tiễn nhau ở sân bay mấy lần?',e:'✈️',unit:'lần',g:'linear-gradient(150deg,#c471f5,#fa4fa0)',guess:()=>5,ans:()=>3}
+];
+const gd=$('#gdeck');let gi=0,gscore=0,gbusy=false;
+function gRender(){
+ gd.replaceChildren();$$('#gdots i').forEach((d,k)=>{d.className=k===gi?'cur':d.className.replace('cur','')});
+ if(gi>=G.length){gd.innerHTML='<div class="gc done" style="--g:linear-gradient(150deg,#ffd166,#ff7a59)"><span class="em">🎉</span><small>XONG RỒI</small><b>'+gscore+'/'+G.length+'</b><p>'+(gscore===G.length?'Đoán trúng hết, hiểu nhau ghê!':'Chưa trúng hết cũng không sao, còn cả năm sau mà.')+'</p></div>';$('#gkeys').hidden=true;return}
+ $('#gkeys').hidden=false;
+ G.slice(gi,gi+2).reverse().forEach((g,k,a)=>{
+  const top=k===a.length-1,c=document.createElement('div'),n=G.indexOf(g);
+  c.className='gc'+(top?' top':'');c.style.setProperty('--g',g.g);
+  c.innerHTML='<span class="em">'+g.e+'</span><small>THẺ '+(n+1)+'/'+G.length+'</small><p>'+g.q+'</p><b>'+g.guess()+'<u>'+g.unit+'</u></b><i class="sw l">ÍT HƠN</i><i class="sw r">NHIỀU HƠN</i><div class="stamp"></div>';
+  gd.append(c);if(top)makeSwipe(c,gDecide)})
 }
 function gDecide(dir,c){
- if(gbusy||gi>=G.length)return;gbusy=true;const g=G[gi],ans=g.ans(),right=(dir>0)===(ans>g.guess());if(right)gscore++;
- c=c||gd.querySelector('.top');c.style.transition='transform .5s,opacity .5s';c.style.transform='translateX('+dir*560+'px) rotate('+dir*26+'deg)';c.style.opacity=0;
- gr.textContent=(right?'✓ Đúng rồi! ':'✗ Chưa đúng. ')+'Đáp án là '+ans+' '+g.unit+'.';popPaper(gr);
- setTimeout(()=>{gi++;gbusy=false;gRender()},1300)
+ if(gbusy||gi>=G.length)return;gbusy=true;const g=G[gi],ans=g.ans(),ok=(dir>0)===(ans>g.guess());if(ok)gscore++;
+ c=c||gd.querySelector('.top');c.style.transition='transform .25s';c.style.transform='';c.dataset.dir='';
+ const st=c.querySelector('.stamp');st.style.background=ok?'#12805ccc':'#b3243ccc';st.innerHTML='<span>'+(ok?'✓ ĐÚNG!':'✗ CHƯA ĐÚNG')+'</span><small>Đáp án: '+ans+' '+g.unit+'</small>';c.classList.add('show');
+ $$('#gdots i')[gi].className=ok?'ok':'no';
+ setTimeout(()=>{c.style.transition='transform .5s,opacity .5s';c.style.transform='translateX('+dir*560+'px) rotate('+dir*24+'deg)';c.style.opacity=0},1100);
+ setTimeout(()=>{gi++;gbusy=false;gRender()},1550)
 }
-$$('#gbtns button').forEach(b=>b.onclick=()=>gDecide(+b.dataset.d));gRender();
+function gReset(){gi=0;gscore=0;gbusy=false;$$('#gdots i').forEach(d=>d.className='');gRender()}
+$$('#gkeys button').forEach(b=>b.onclick=()=>gDecide(+b.dataset.d));
+gReset();onEnter('guess',gReset);
+// ===== Wishlist 2027 =====
+const WISH=[['Mộc Châu & Tà Xùa','Săn mây và hoa mận trắng cùng nhau','🌄',0,'#ff7a59,#ff4f8b'],['Một cái Tết cùng nhau','Cành đào, bánh chưng và chị','🏮',1,'#f6b93b,#e55039'],['Chung một mái nhà','Hết yêu xa, gần nhau thật sự','🏠',2,'#38ada9,#3c6382'],['Một chuyến đi biển','Chỉ có hai đứa và tiếng sóng','🌊',0,'#4facfe,#00c9a7'],['Thêm thật nhiều dải phim','Chụp đầy ảnh mới cho năm sau','📸',1,'#a770ef,#f64f59']];
+const wd=$('#wdeck'),wl=$('#wlist');let wi=0,wn=0,wbusy=false;
+function wRender(){
+ wd.replaceChildren();
+ if(wi>=WISH.length){wd.innerHTML='<div class="wc end"><b>'+wn+'/'+WISH.length+'</b><p>'+(wn?'điều ước đã vào wishlist 2027 ♥':'Chưa chọn điều ước nào, vuốt lại nhé?')+'</p><button id="wagain">Vuốt lại ↺</button></div>';$('#wagain').onclick=wReset;return}
+ WISH.slice(wi,wi+2).reverse().forEach((w,k,a)=>{
+  const top=k===a.length-1,c=document.createElement('div');c.className='wc'+(top?' top':'');
+  c.style.setProperty('--ax',w[3]*50+'%');c.style.setProperty('--b','linear-gradient(135deg,'+w[4]+')');
+  c.innerHTML='<div class="wimg"></div><div class="wtxt"><em>'+w[2]+'</em><b>'+w[0]+'</b><span>'+w[1]+'</span></div><i class="sw l">ĐỂ SAU</i><i class="sw r">THÍCH ♥</i>';
+  wd.append(c);if(top)makeSwipe(c,wDecide)})
+}
+function wDecide(dir,c){
+ if(wbusy||wi>=WISH.length)return;wbusy=true;const w=WISH[wi];c.dataset.dir='';
+ if(dir>0){wn++;const ch=document.createElement('span');ch.textContent=w[2]+' '+w[0];wl.append(ch);$('#wcount').textContent=wn;c.style.transform='translate(40px,430px) scale(.15) rotate(18deg)'}
+ else c.style.transform='translateX(-560px) rotate(-24deg)';
+ c.style.transition='transform .6s ease-in,opacity .6s';c.style.opacity=0;
+ setTimeout(()=>{wi++;wbusy=false;wRender()},560)
+}
+function wReset(){wi=0;wn=0;wbusy=false;wl.replaceChildren();$('#wcount').textContent=0;wRender()}
+wReset();onEnter('future',wReset);
 // ===== Đếm ngược =====
 const tgt=new Date('2027-02-07T00:00:00+07:00');
 function cdTick(){const t=Math.max(0,Math.floor((tgt-new Date())/1000)),z=n=>String(n).padStart(2,'0');
  $('#cdH').textContent=z(Math.floor(t/3600)%24);$('#cdM').textContent=z(Math.floor(t/60)%60);$('#cdS').textContent=z(t%60)}
 setInterval(cdTick,1000);cdTick();
 // ===== Đĩa than cuối =====
-loadPhoto(idOf(PHOTOS.p4),1000).then(img=>{const e=$('#disc .pic');if(img)e.style.backgroundImage='url("'+img.src+'")';else e.classList.add('fb')});
+loadPhoto(idOf(PHOTOS.p4),1000).then(img=>{const e=$('#disc .cover');if(img)e.style.backgroundImage='url("'+img.src+'")';else e.classList.add('fb')});
 go(0);openMusic();requestAnimationFrame(tick);
 }
 runWrapped(CONTENT);</script>
