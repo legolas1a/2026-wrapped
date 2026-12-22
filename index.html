@@ -6101,6 +6101,83 @@ body {
 #exporter :is(#download, #send)[aria-busy="true"],
 #app :is(#saveStrip, #saveCard)[aria-busy="true"] { cursor: progress; opacity: .72; }
 
+#app #numbers {
+  --rows: 4;
+}
+#app #numbers #loveFact {
+  width: 100%;
+  min-height: 44px;
+  margin-top: clamp(5px, 1.3dvh, 13px);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--wine);
+  font: italic 700 clamp(18px, 4.9vw, 22px)/1.3 var(--disp);
+  transition: color .2s;
+}
+#app #numbers #loveFact[aria-pressed='true'] {
+  color: var(--pine);
+}
+#loveFact::before, #loveFact::after {
+  content: '';
+  flex: 1;
+  height: 4px;
+  background: linear-gradient(to left, currentColor, transparent) 0 0 / 100% 1px repeat-y;
+  mask-image: linear-gradient(black 1px, transparent 1px 3px, black 3px);
+  opacity: .65;
+}
+#loveFact::after { transform: scaleX(-1); }
+#loveFact svg {
+  width: clamp(56px, 15.5vw, 72px);
+  height: auto;
+  overflow: visible;
+}
+#loveFact path {
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  fill: none;
+}
+#loveFact i {
+  font: normal 20px/1 var(--disp);
+  transform: rotate(-10deg);
+}
+#numbers.on #loveFact { animation: loveReveal .45s 1.5s both; }
+#numbers.on #loveFact path { animation: loveStroke .95s 1.5s ease-in-out both; }
+#numbers.on #loveFact span:not(.sr) { animation: loveReveal .45s 1.93s both; }
+#numbers.on #loveFact i { animation: loveHeart .48s 2.22s both; }
+@keyframes loveReveal {
+  from { visibility: hidden; opacity: 0; translate: 0 5px; }
+  to { visibility: visible; opacity: 1; translate: 0 0; }
+}
+@keyframes loveStroke {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes loveHeart {
+  0% { scale: 0; }
+  65% { scale: 1.24; }
+  100% { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #numbers.on #loveFact, #numbers.on #loveFact :is(path, span, i) {
+    animation: none;
+  }
+}
+@media (max-height: 620px) {
+  #app #numbers #loveFact { margin-top: 4px; }
+  #app #numbers #factText { margin-top: 10px; padding: 7px 11px; }
+  #app #numbers #facts button { min-height: 93px; }
+}
+@media (orientation: landscape) and (min-width: 720px) and (max-height: 550px) {
+  #app #numbers #loveFact { margin: 0; font-size: 18px; }
+  #app #numbers #factText { margin: 0; }
+}
+
 </style>
 </head><body><template id="fontLicenses">Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
@@ -6488,6 +6565,7 @@ const CONTENT = {
     'Từ ngày 10 tháng 9, chữ “mình” có thêm một người.',
     'Mười sáu ngày không cần kê điện thoại lên gối nói chuyện.',
     'Ba chuyến đi để được ở bên nhau. Bao nhiêu thời gian cũng chẳng bao giờ là đủ',
+    'Chỉ cần nghe giọng Đoan là em thấy mình gần nhau hơn.',
     'Em vẫn muốn nói điều này thật nhiều nữa. Em yêu Đoan.',
   ],
   NOTES: {
@@ -6554,7 +6632,7 @@ const CONTENT = {
     ['I Feel It Coming', 'The Weeknd, Daft Punk', '3dhjNA0jGA8vHBQ1VdD6vV', '4:29'],
   ],
   ART: [1, 2, 3, 4, 5, 16, 7, 8, 6, 9, 10, 11, 12, 1, 16, 13, 2, 6, 2, 15, 14, 14, 12],
-  CALLS: 6,
+  CALLS: 1335,
   DURATION: 7500,
   STAMPS: ['’26 11 20', '’26 9 10', '’26 10 23'],
   SLIDES: [
@@ -6666,9 +6744,15 @@ Chạm vào ống nghe để đọc tin nhắn của Tô nhé.</div>
         <button><b data-since="2026-09-10">0</b>ngày yêu nhau</button>
         <button><b>16</b>ngày bên nhau</button>
         <button><b>3</b>chuyến đi cùng nhau</button>
-        <button><b>∞</b>lần nói yêu</button>
+        <button><b id="callCount"></b>cuộc gọi</button>
       </div>
       <p class="hand" id="factText" aria-live="polite">Chạm một con số.</p>
+      <button type="button" id="loveFact" aria-label="Vô số lần nói yêu" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 86 42">
+          <path pathLength="1" d="M43 21C33 9 26 4 18 6C1 9 1 35 19 36C35 37 51 5 67 6C85 7 85 33 68 36C59 38 52 32 43 21"/>
+        </svg>
+        <span><span class="sr">∞ </span>lần nói yêu</span><i aria-hidden="true">♥</i>
+      </button>
     </div>
     </section>`,
 
@@ -6961,7 +7045,7 @@ function runWrapped(CONTENT) {
       b.classList.remove('read');
       b.setAttribute('aria-label', LETTERS[i][0]);
     });
-    activeRow('#facts', -1);
+    numberButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
     $('#factText').textContent = 'Chạm một con số.';
     $$('.row[data-i]').forEach((b) => {
       b.classList.remove('open');
@@ -8110,14 +8194,16 @@ function runWrapped(CONTENT) {
     const b = makeBtn('#legs', '', () => tripPage(i));
     b.innerHTML = '<small>' + month + '</small><span>' + total + '</span>';
   });
-  $$('#facts button').forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        activeRow('#facts', i);
-        $('#factText').textContent = CONTENT.FACTS[i];
-        popPaper($('#factText'));
-      })
-  );
+  $('#callCount').textContent = CONTENT.CALLS.toLocaleString('vi-VN');
+  const numberButtons = $$('#facts button, #loveFact');
+  numberButtons.forEach((button, index) => {
+    button.onclick = () => {
+      numberButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      $('#factText').textContent = CONTENT.FACTS[index];
+      popPaper($('#factText'));
+      if (button.id === 'loveFact') sparkle(button);
+    };
+  });
   function daylight(n) {
     const slot = CONTENT.ROUTINE[n],
       view = $('#windowView');
@@ -8881,13 +8967,14 @@ function runWrapped(CONTENT) {
   function resetQuiz() {
     clearTimeout(quizTimer);
     const n = relationshipDays();
-    const estimate = Math.max(10, Math.round((n * 0.6) / 5) * 5);
+    const offset = 2 + Math.floor(Math.random() * 3);
+    const estimate = n > offset && Math.random() < 0.5 ? n - offset : n + offset;
     questions = [
       {
         q: 'Mình đã yêu nhau bao nhiêu ngày?',
         label: 'Yêu nhau',
         unit: 'ngày',
-        guess: estimate === n ? n + 5 : estimate,
+        guess: estimate,
         answer: n,
         art: 1,
       },
@@ -8903,7 +8990,7 @@ function runWrapped(CONTENT) {
         q: 'Mình đã gọi cho nhau bao nhiêu cuộc?',
         label: 'Gọi cho nhau',
         unit: 'cuộc gọi',
-        guess: 30,
+        guess: 1225,
         answer: CONTENT.CALLS,
         art: 5,
       },
