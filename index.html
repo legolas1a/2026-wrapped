@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
+<html lang="vi" data-version="direct-3"><head><meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="referrer" content="strict-origin-when-cross-origin"><title>Đoan + Tô: Our 2026 Wrapped</title>
 <meta property="og:type" content="website">
@@ -1963,6 +1963,7 @@ body {
   touch-action: none;
 }
 #post #saveCard {
+  font: 700 16px var(--sans);
   width: 100%;
   color: #fff5dc;
   background: #75351f;
@@ -4322,21 +4323,46 @@ body {
 #app .s.on > * {
   animation-delay: calc(var(--i) * 0.052s);
 }
-#app .s p,
-#app .s .sm,
-#app .s .paperNote,
-#app .s .handNote > span,
-#app #routine #daily,
-#app #numbers #factText,
-#app #journey .roadText,
-#app #future .wtxt,
-#app #letters #lt,
-#app #guess .question p,
-#app #fin #liner,
-#app #fin .dedication {
+#app .s :is(.headline > span, .nick > span, .sm, .hand, .handNote > span, .roadText,
+  #log, #daily > *, .paperNote, .question p, .wtxt > *, .dedication, #liner, .wc.end p),
+#mail #sheet :is(header, p) {
+  min-width: 0;
+  max-inline-size: 100%;
+  white-space: normal;
   text-wrap: wrap;
+  text-wrap-style: auto;
   word-break: normal;
+  overflow-wrap: break-word;
   hyphens: none;
+  -webkit-hyphens: none;
+}
+#app .s :is(.headline > span, .nick > span, .sm, .hand, .handNote > span, .roadText,
+  #log, #daily > *, .paperNote, .question p, .wtxt > *, .dedication) {
+  inline-size: 100%;
+}
+#app #routine #daily {
+  align-self: stretch;
+  margin-inline: 0;
+  white-space: normal;
+}
+#app .s #air, #mail #sheet #message {
+  white-space: pre-line;
+}
+#app .s :is(.hand, .sm, .roadText, .handNote, #log, h2, .nick, .wtxt, .question) :is(span, em, strong, b) {
+  white-space: normal;
+  text-wrap-style: auto;
+}
+#app #numbers #factText,
+#app .s :is(.handNote > span, #found, #afterTV, #log, #air, #daily > span),
+#app .s:is([data-page="02"], [data-page="06"]) .sm,
+#mail #sheet #message {
+  text-align: justify;
+  text-align-last: start;
+  text-justify: inter-word;
+}
+#app #routine #daily > span {
+  line-height: 1.48;
+  font-size: clamp(14px, min(1em, 4.62cqi), 17px);
 }
 #app .s h2.headline,
 #app .s .nick {
@@ -4440,15 +4466,15 @@ body {
   border-radius: 2px;
   padding: 16px clamp(11px, 3.2vw, 16px);
 }
-@container (min-width: 312px) {
-  #routine[data-time="1"] #daily span {
-    font-size: min(1em, max(14px, 4.32cqi));
-    letter-spacing: -0.12px;
+@container (min-width: 300px) {
+  #app #routine[data-time="1"] #daily > span {
+    font-size: clamp(13.7px, 4.38cqi, 17px);
+    letter-spacing: -0.25px;
   }
 }
-@container (max-width: 311px) {
-  #routine[data-time="1"] #daily span {
-    font-size: 16px;
+@container (width < 300px) {
+  #app #routine[data-time="1"] #daily > span {
+    font-size: 15.5px;
   }
 }
 #daily strong {
@@ -4595,7 +4621,9 @@ body {
   padding: 8px clamp(10px, 3.6vw, 16px);
   white-space: nowrap;
 }
-#booth button:disabled {
+#booth button:disabled,
+#booth #saveStrip[aria-disabled="true"] {
+  pointer-events: none;
   opacity: 0.62;
   cursor: wait;
 }
@@ -5086,6 +5114,7 @@ body {
 #app #nav button {
   touch-action: manipulation;
 }
+#app a[download]:focus-visible,
 #app [data-play]:focus-visible,
 #app button:focus-visible,
 #app .ticket canvas:focus-visible {
@@ -5506,8 +5535,8 @@ body {
   }
 }
 @media (max-width: 366px) {
-  #app #findUs #found { font-size: 16.5px; }
-  #app #journey #log { font-size: 16px; }
+  #app #findUs #found { font-size: max(14px, 3.95vw); }
+  #app #journey #log { font-size: max(14px, 3.95vw); }
   #app #journey #odometer + .roadText { font-size: 4.12vw; }
 }
 @media (max-width: 360px) {
@@ -6046,6 +6075,8 @@ body {
   text-decoration: none;
   touch-action: manipulation;
   transition: scale .18s ease;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
 }
 :is(#saveStrip, #saveCard, #download):active { scale: .97; }
 #exporter:has(#send[hidden]) > div,
@@ -6337,7 +6368,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button id="addPics">Thêm ảnh từ máy</button><input type="file" id="picFiles" accept="image/*" multiple hidden><small id="picStatus"></small>
 
 <button id="pack">Tải bản đã chỉnh</button></details></dialog>
-<dialog id="exporter" aria-labelledby="exportTitle"><h3 id="exportTitle"></h3><img id="exportImage" alt="Ảnh để lưu hoặc chia sẻ"><p id="outMsg" role="status" aria-live="polite"></p><div><button type="button" id="download">Download</button><button id="send">Chia sẻ</button><button id="outClose">Đóng</button></div></dialog>
+<iframe hidden name="wrappedFile" tabindex="-1" aria-hidden="true" title="Tải ảnh"></iframe>
+<dialog id="exporter" aria-labelledby="exportTitle"><h3 id="exportTitle"></h3><img id="exportImage" alt="Ảnh để lưu hoặc chia sẻ"><p id="outMsg" role="status" aria-live="polite"></p><div><a id="download" target="wrappedFile" download aria-disabled="true">Download</a><button id="send">Chia sẻ</button><button id="outClose">Đóng</button></div></dialog>
 
 
 
@@ -6676,7 +6708,7 @@ Chạm vào ống nghe để đọc tin nhắn của Tô nhé.</div>
     <div class="playbox" data-tip="Chạm để xem ảnh">
       <div id="cam"><div class="cbody"><i class="stripe"></i><i class="lens"></i><i class="flash"></i><b>Đoan &amp; Tô</b></div><div class="slot"></div></div>
       <div id="printOut"><div id="filmStrip"></div></div>
-      <div class="filmtools"><button id="printAgain">↻ In dải mới</button><button type="button" id="saveStrip" disabled>Lưu dải này ↓</button></div>
+      <div class="filmtools"><button id="printAgain">↻ In dải mới</button><a id="saveStrip" target="wrappedFile" download aria-disabled="true">Lưu dải này ↓</a></div>
       <small id="printMsg" role="status">Máy đang khởi động…</small>
     </div>
     </section>`,
@@ -6712,7 +6744,7 @@ Chạm vào ống nghe để đọc tin nhắn của Tô nhé.</div>
     <div class="playbox" data-tip="Vẽ bằng ngón tay">
       <canvas id="card" width="1080" height="1360" aria-label="Bưu thiếp từ Đoan gửi Tô"></canvas>
       <div class="tools"><div id="inks"></div><button id="undoInk">Hoàn tác</button></div>
-      <button type="button" id="saveCard">Lưu bưu thiếp ↓</button>
+      <a id="saveCard" target="wrappedFile" download aria-disabled="true">Lưu bưu thiếp ↓</a>
     </div>
     </section>`,
 
@@ -8103,48 +8135,50 @@ function runWrapped(CONTENT) {
   }
   const preview = $('#exportImage'),
     outMsg = $('#outMsg'),
-    saveCard = $('#saveCard');
-  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
-    matchMedia('(pointer: coarse)').matches;
-  const photoWriter = window.webkit?.messageHandlers?.wrappedPhotos;
-  const longPress = 'Nhấn giữ ảnh và chọn Lưu vào Ảnh.';
-  const saveTip = photoWriter ? 'Chọn Download để lưu vào thư viện Ảnh.'
-    : mobile ? 'Chọn Download, sau đó chọn “Lưu hình ảnh”.'
-    : 'Nhấn Download để lưu ảnh PNG.';
-  let previewUrl = '', shownImage, cardEntry, cardVersion = 0, saving = false;
+    saveCard = $('#saveCard'),
+    photoWriter = window.webkit?.messageHandlers?.wrappedPhotos;
+  let shownImage, cardEntry, cardVersion = 0, saving = false;
+  const files = new WeakMap();
 
-  // Resume only the same track if a system sheet interrupted playback.
-  let resumeRequest;
+  // Only resume playback interrupted by the current download.
+  let resumeRequest, restoreTimer;
   function cancelMusicRestore() {
+    clearTimeout(restoreTimer);
     resumeRequest = null;
     document.removeEventListener('pointerdown', restoreMusic, true);
   }
   function restoreMusic(event) {
     const req = resumeRequest;
-    if (!req || document.hidden || req.trying) return;
-    const changingAudio = event?.type === 'pointerdown' && event.target.closest?.('#sound,#silent,#records');
-    if (changingAudio || req.revision !== revision || au.ended || !au.paused) {
+    if (!req || req.trying) return;
+    if (event?.type === 'pointerdown' && event.target.closest?.('#sound,#silent,#records,#bgm')) {
       cancelMusicRestore();
+      return;
+    }
+    if (req.revision !== revision || au.ended) return cancelMusicRestore();
+    clearTimeout(restoreTimer);
+    if (document.hidden) return;
+    if (!au.paused) {
+      restoreTimer = setTimeout(cancelMusicRestore, 2000);
       return;
     }
     req.trying = true;
     au.play().then(() => {
-      if (resumeRequest === req) cancelMusicRestore();
+      if (req === resumeRequest) cancelMusicRestore();
     }).catch(() => {
-      if (resumeRequest !== req) return;
+      if (req !== resumeRequest) return;
       req.trying = false;
       document.addEventListener('pointerdown', restoreMusic, true);
     });
   }
-  function restoreAfterSheet(track) {
-    if (track === null || track !== revision || au.ended) return;
-    resumeRequest = { revision: track, trying: false };
+  function keepMusic() {
+    if (chosen < 0 || au.paused || au.ended) return;
+    resumeRequest = { revision, trying: false };
     restoreMusic();
   }
   document.addEventListener('visibilitychange', restoreMusic);
   window.addEventListener('pageshow', restoreMusic);
   window.addEventListener('focus', restoreMusic);
+  au.addEventListener('pause', restoreMusic);
   au.addEventListener('playing', cancelMusicRestore);
   au.addEventListener('emptied', cancelMusicRestore);
   function pngNow(canvas) {
@@ -8162,25 +8196,35 @@ function runWrapped(CONTENT) {
   function imageFile(blob, name, title) {
     return { file: new File([blob], name, { type: 'image/png' }), title };
   }
-  function canSharePhoto(file) {
-    try {
-      return !!navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }));
-    } catch {
-      return false;
+  // Prepare the PNG before the tap. Keep the old URL alive until any pending download has started.
+  function setFile(link, entry) {
+    const old = files.get(link);
+    if (old?.entry === entry) return;
+    if (old) {
+      if (old.used) setTimeout(() => URL.revokeObjectURL(old.url), 60000);
+      else URL.revokeObjectURL(old.url);
+      files.delete(link);
     }
+    if (!entry) {
+      link.removeAttribute('href');
+      link.setAttribute('aria-disabled', 'true');
+      return;
+    }
+    const url = URL.createObjectURL(entry.file);
+    files.set(link, { entry, url, used: false });
+    link.download = entry.file.name;
+    link.href = url;
+    link.removeAttribute('aria-disabled');
   }
-  function showImage(entry, help = '') {
-    if (shownImage !== entry) {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      shownImage = entry;
-      preview.src = previewUrl = URL.createObjectURL(entry.file);
-      preview.alt = entry.title;
-      $('#exportTitle').textContent = entry.title;
-    }
-    const shareable = canSharePhoto(entry.file);
-    download.hidden = !photoWriter && mobile && !shareable;
-    send.hidden = (mobile && !photoWriter) || (!shareable && !(navigator.clipboard?.write && window.ClipboardItem));
-    outMsg.textContent = help || (download.hidden ? longPress : saveTip);
+  function showImage(entry) {
+    shownImage = entry;
+    setFile(download, entry);
+    preview.src = download.href;
+    preview.alt = entry.title;
+    $('#exportTitle').textContent = entry.title;
+    send.hidden = matchMedia('(pointer: coarse)').matches || !navigator.share && !(navigator.clipboard?.write && window.ClipboardItem);
+    const size = (entry.file.size / 1048576).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+    outMsg.textContent = 'PNG · ' + size + ' MB';
     if (!exporter.open) exporter.showModal();
     schedule();
   }
@@ -8188,76 +8232,70 @@ function runWrapped(CONTENT) {
     if (exporter.open && shownImage === entry) outMsg.textContent = message;
     else toast(message);
   }
-  function saved(entry) {
-    if (exporter.open && shownImage === entry) exporter.close();
-    toast('Download successfully');
-  }
-  function desktopDownload(file) {
-    const a = document.createElement('a');
-    const url = URL.createObjectURL(file);
-    a.href = url;
-    a.download = file.name;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  }
-  async function saveImage(entry, button, shareOnly = false) {
-    if (saving || !entry) return;
-    const file = entry.file;
-    const track = !au.paused && !au.ended && chosen >= 0 ? revision : null;
+  async function saveOnDevice(link, entry) {
+    if (saving) return;
     saving = true;
-    button.setAttribute('aria-busy', 'true');
+    link.setAttribute('aria-busy', 'true');
     try {
-      if (photoWriter && !shareOnly) {
-        const result = await photoWriter.postMessage({ name: file.name, png: await fileURL(file) });
-        if (result === 'saved') saved(entry);
-        else if (result === 'denied') report(entry, 'Cho phép Wrapped thêm ảnh trong Cài đặt → Ảnh để lưu.');
-        else report(entry, 'Chưa lưu được ảnh. Thử lại nhé.');
-      } else if (mobile || shareOnly) {
-        if (canSharePhoto(file)) {
-          // Keep transient user activation. A resolved share does not confirm a Photos write.
-          await navigator.share({ files: [file] });
-        } else if (shareOnly && navigator.clipboard?.write && window.ClipboardItem) {
-          await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]);
-          report(entry, 'Đã sao chép ảnh.');
-        } else {
-          showImage(entry, longPress);
-        }
-      } else if (button === download && window.showSaveFilePicker && self === top && !exporter.dataset.basic) {
-        const handle = await window.showSaveFilePicker({
-          suggestedName: file.name,
-          types: [{ description: 'Ảnh PNG', accept: { 'image/png': ['.png'] } }],
-        });
-        const writer = await handle.createWritable();
-        await writer.write(file);
-        await writer.close();
-        saved(entry);
+      const result = await photoWriter.postMessage({name: entry.file.name, png: await fileURL(entry.file)});
+      if (result === 'saved' || result === 'file') {
+        if (exporter.open && shownImage === entry) exporter.close();
+        toast('Download successfully');
       } else {
-        desktopDownload(file);
+        report(entry, result === 'denied' ? 'Hãy cho phép thêm ảnh trong Cài đặt.' : 'Chưa lưu được ảnh. Thử lại nhé.');
       }
-    } catch (err) {
-      if (err.name === 'AbortError') return;
-      if (mobile || shareOnly) {
-        showImage(entry, mobile ? longPress : 'Chưa chia sẻ được ảnh. Hãy chọn Download.');
-      } else {
-        exporter.dataset.basic = '1';
-        report(entry, 'Chưa lưu được. Nhấn Download lần nữa để tải qua trình duyệt.');
-      }
+    } catch {
+      report(entry, 'Chưa lưu được ảnh. Thử lại nhé.');
     } finally {
+      link.removeAttribute('aria-busy');
       saving = false;
-      button.removeAttribute('aria-busy');
-      restoreAfterSheet(track);
+      restoreMusic();
     }
   }
-  download.onclick = () => saveImage(shownImage, download);
-  send.onclick = () => saveImage(shownImage, send, true);
+  function startDownload(event) {
+    const link = event.currentTarget;
+    const item = files.get(link);
+    if (!item || saving) {
+      event.preventDefault();
+      return;
+    }
+    keepMusic();
+    if (photoWriter) {
+      event.preventDefault();
+      saveOnDevice(link, item.entry);
+      return;
+    }
+    if (!('download' in HTMLAnchorElement.prototype)) {
+      event.preventDefault();
+      report(item.entry, 'Trình duyệt này chưa hỗ trợ tải tệp. Hãy mở trang bằng Safari hoặc Chrome.');
+      return;
+    }
+    // Let the original tap download the PNG. A browser does not report completion to the page.
+    item.used = true;
+  }
+  download.onclick = startDownload;
+  send.onclick = async () => {
+    if (!shownImage || saving) return;
+    const entry = shownImage, file = entry.file;
+    keepMusic();
+    try {
+      if (navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))) {
+        await navigator.share({files:[file]});
+      } else if (navigator.clipboard?.write && window.ClipboardItem) {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]);
+        report(entry, 'Đã sao chép ảnh.');
+      } else report(entry, 'Hãy chọn Download để tải ảnh.');
+    } catch (err) {
+      if (err.name !== 'AbortError') report(entry, 'Chưa chia sẻ được ảnh. Hãy chọn Download.');
+    } finally {
+      restoreMusic();
+    }
+  };
   $('#outClose').onclick = () => exporter.close();
   exporter.addEventListener('close', () => {
     if (exporter.open) return;
     preview.removeAttribute('src');
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    previewUrl = '';
+    setFile(download, null);
     shownImage = null;
     schedule();
   });
@@ -8268,16 +8306,19 @@ function runWrapped(CONTENT) {
     pngBlob(card).then(blob => {
       if (version !== cardVersion) return;
       cardEntry = imageFile(blob, 'Doan-To-2026.png', 'Bưu thiếp của Đoan');
+      setFile(saveCard, cardEntry);
     }).catch(() => {});
   }
-  saveCard.onclick = () => {
+  saveCard.onclick = event => {
     try {
-      if (!cardEntry) {
+      if (!cardEntry || stroke) {
         ++cardVersion;
         cardEntry = imageFile(pngNow(card), 'Doan-To-2026.png', 'Bưu thiếp của Đoan');
+        setFile(saveCard, cardEntry);
       }
-      saveImage(cardEntry, saveCard);
+      startDownload(event);
     } catch {
+      event.preventDefault();
       toast('Chưa tạo được bưu thiếp. Thử lại nhé.');
     }
   };
@@ -8660,7 +8701,7 @@ function runWrapped(CONTENT) {
     if (printing) return;
     printing = again.disabled = true;
     stripFile = null;
-    saveStrip.disabled = true;
+    setFile(saveStrip, null);
     pmsg.textContent = 'Đang in…';
     try {
       const frames = await Promise.all(drawFrames().map((key) => loadPicture(fix(key))));
@@ -8711,12 +8752,12 @@ function runWrapped(CONTENT) {
       pmsg.textContent = 'Chưa in được ảnh. Thử in dải mới nhé.';
     } finally {
       printing = again.disabled = false;
-      saveStrip.disabled = !stripFile;
+      setFile(saveStrip, stripFile);
     }
   }
   again.onclick = printStrip;
 
-  saveStrip.onclick = () => saveImage(stripFile, saveStrip);
+  saveStrip.onclick = startDownload;
 
   function updateDays(d) {
     const diff = days(today(), new Date(d.dataset.days));
